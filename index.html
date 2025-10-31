@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Lesen B2 Teil 1 und 3</title>
+<style>
+body { font-family: Arial, sans-serif; max-width: 1000px; margin: 30px auto; line-height: 1.6; background: #f4f4f4; color: #333; }
+h1 { text-align: center; color: #2c3e50; }
+.quiz-container { background: #FFE5B4; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); margin-bottom: 30px; }
+.question-text { margin-top: 10px; font-weight: bold; }
+button { display: block; margin: 5px 0; padding: 8px 12px; font-size: 14px; cursor: pointer; border-radius: 5px; border: none; background: #3498db; color: #fff; transition: 0.3s; text-align: right; white-space: pre-line; }
+button:hover:not(.disabled) { background: #2980b9; }
+button.disabled { background: #bdc3c7; cursor: default; }
+.correct { background-color: #2ecc71 !important; color: #fff !important; }
+.wrong { background-color: #e74c3c !important; color: #fff !important; }
+#show-result { margin-top: 20px; background: #2ecc71; color: #fff; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+#result-container { display: none; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); margin-top: 20px; }
+</style>
+</head>
+<body>
+<h1>Lesen B2 Teil 1 und 3</h1>
+
+
+
+<script>
+const quiz = [
+    {
+       
+    }
+];
+
+const quizArea = document.getElementById("quiz-area");
+let userAnswers = Array(quiz.length).fill(null);
+
+quiz.forEach((teil, index) => {
+    const container = document.createElement("div");
+    container.className = "quiz-container";
+
+    const textEl = document.createElement("p");
+    textEl.innerText = teil.text;
+    container.appendChild(textEl);
+
+    teil.options.forEach((opt, oIndex) => {
+        const btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = (e) => {
+            const allBtns = e.target.parentElement.querySelectorAll("button");
+            allBtns.forEach(b => {
+                b.classList.remove("disabled");
+                b.disabled = false;
+            });
+
+            userAnswers[index] = oIndex;
+            e.target.classList.add("disabled");
+            e.target.disabled = true;
+        };
+        container.appendChild(btn);
+    });
+
+    quizArea.appendChild(container);
+});
+
+document.getElementById("show-result").onclick = () => {
+    let score = 0;
+    quiz.forEach((teil, index) => {
+        const correct = teil.answer;
+        const selected = userAnswers[index];
+        const container = quizArea.children[index];
+        const buttons = container.querySelectorAll("button");
+
+        buttons.forEach((btn, oIndex) => {
+            btn.disabled = true;
+            if(oIndex === correct) btn.classList.add("correct");
+            if(selected === oIndex && selected !== correct) btn.classList.add("wrong");
+        });
+
+        if(selected === correct) score++;
+    });
+
+    document.getElementById("score").innerText = `النقاط: ${score*5} / 25`;
+    document.getElementById("result-container").style.display = "block";
+};
+</script>
+</body>
+</html>
+<h1>Lesen B2 -Die ganze Welt auf dem eigenen PC- Teil 2</h1>
+
+<div class="quiz-container">
+    <p>
+       Die ganze Welt auf dem eigenen PC
+"Google Earth" das digitale Abbild der Erde mit Satelliten- und Luftbildern, ist seit 2006 im Internet. Und es gibt auch eine deutsche Version. Ohne langes Training, gewissermaßen von einer Sekunde zur anderen,
+wird man mit Google Earth" zum Weltraumfahrer und Astronauten. Der Computer ersetzt das Weltraumschiff, die Computermaus den Steuerknüppel. Nutzer können sich auf einen Kontinent, ein Land, eine Stadt, sogar aufs eigene Haus oder in die Fußballstadien des Landes zoomen: inzwischen gibt
+‚Google Earth' in einer vollig neuen version
+mit viermal mehr Daten als bisher und erstmals auch in
+deutscher Sprache. (http://earth.google.com)
+„Deutschland ist unser wichtigster Standort", sagte John Hanke, Leiter von Googles Keyhole-Gruppe.
+Keyhole, dessen Chef Hanke bis zur Übernahme durch Google im Oktober 2004 war, hat die Software für „Google Earth" entwickelt. ,Rund ein Fünftel der Erde - auf dieser Fläche wohnt fast die Hälfte der Weltbevölkerung - haben wir jetzt dargestellt. Viermal so viele Daten wie bisher". Deutschland sei weltweit das einzige Land, für das komplett hochauflösendes, also besonders genau abbildendes Material zur Verfügung stand, erklärt Hanke. Ein Bildpunkt (Pixel) entspricht dabei 15 Metern auf der Erde. Größere deutsche Städte beispielsweise werden in der höchstmöglichen Auflösung sogar mit zehn Zentimetern pro Pixel dargestellt. Kleinere Städte jedoch, wie etwa Hameln, sind nach wie vor sehr grob dargestellt.
+    </p>
+
+    <!-- سؤال 1 -->
+    <p class="question-text">1) Das Besondere an der neuen Version von „Google Earth" ist, dass es </p>
+    <button data-correct="false">a)von der gesamten Erde ein genaues Abbild bietet. </button>
+    <button data-correct="true">b) von einigen Ländern ein genaueres Abbild bietet als früher.</button>
+    <button data-correct="false">c)zunächst nur in deutscher Sprache bedient werden kann.</button>
+
+
+    <!-- سؤال 2 -->
+    <p class="question-text">2) Die Bilder von „Google Earth"</p>
+    <button data-correct="false">a)sind aktuell, d.h., ich kann mich selbst im Garten sitzen sehen</button>
+    <button data-correct="true">b)sind alle nicht ganz neu</button>
+    <button data-correct="false">c) werden bald als aktuelle Bilder zu Verfügung stehen</button>
+
+
+    <!-- سؤال 3 -->
+    <p class="question-text">3)  Für „Google Earth" interessieren sich heute</p>
+    <button data-correct="false">a)insbesondere Militärs und Immobilienhändler </button>
+    <button data-correct="true">b) Menschen aus vielen Berufsgruppen   </button>
+    <button data-correct="false">c) vorwiegend die Nutzer der Enzyklopädie „Wikipedia"</button>
+
+
+    <!-- سؤال 4 -->
+    <p class="question-text">4)Negativ an „Google Earth" ist laut Text, dass</p>
+    <button data-correct="false">a) die Daten kommerziell genutzt werden </button>
+    <button data-correct="true">b) persönliche Daten öffentlich verfügbar sind</button>
+    <button data-correct="false">c)  Verbrecher es nutzen</button>
+
+   <!-- سؤال 5 -->
+    <p class="question-text">5)  Positiv an „Google Earth" ist laut Text, dass  </p>
+    <button data-correct="false">a) Gebäude in Deutschland wirklichkeitsnah abgebildet werden</button>
+    <button data-correct="false">b)  man damit Lokale suchen kann</button>
+    <button data-correct="true">c)man sich damit orientieren kann</button>
+
+
+    <p class="feedback"></p>
+</div>
+
+<h1>Lesen B2 -Weniger Euro-„Blüten" in Deutschland und Europa- Teil 2</h1>
+
+<div class="quiz-container">
+    <p>
+       Weniger Euro-„Blüten" in Deutschland und Europa
+Frankfurt/Main/Brüssel (dpa) - Jeder hat schon einmal von ihnen gehört: „Blüten", ein Synonym für Falschgeld. Aber wie viel Falschgeld gibt es wirklich? Tatsächlich wurden im vergangenen Jahr weniger Euro-Scheine, aber mehr Falschmünzen in Umlauf gebracht als im vorletzten Jahr. Die Zahl des entdeckten gefälschten Papiergelds sank in Europa somit von 579000 auf 565000 Scheine.
+In Deutschland sank gegenüber der restlichen Euro-Zone die Zahl der „Blüten* noch deutlicher.
+Grund dafür: Im vergangenen Jahr konnte die Polizei in mehreren europäischen Ländern Fälscherwerkstätten aufspüren und Verteilerringe zerschlagen. Dennoch ist
+der wirtschaftliche Schaden insgesamt gestiegen, teilte die Europäische Zentralbank in Frankfurt mit.
+In
+Deutschland zog die Polizei im vergangenen Jahr rund 46000 „Blüten" aus dem Verkehr, die Schadenssumme belief sich laut Bundesbank
+    </p>
+
+    <!-- سؤال 1 -->
+    <p class="question-text">1) Die Anzahl der </p>
+    <button data-correct="false">a)entdeckten Euromünzen hat sich im letzten Kalenderjahr verdoppelt. </button>
+    <button data-correct="true">b) gefälschten 50-Euro-Scheine ist in Deutschland besonders hoch.</button>
+    <button data-correct="false">c)gefälschten Banknoten hat zugenommen.</button>
+
+
+    <!-- سؤال 2 -->
+    <p class="question-text">2) Es werden immer mehr Falschmünzen entdeckt, weil</p>
+    <button data-correct="true">a)die Ermitter grundlicher suchen.</button>
+    <button data-correct="false">b)die Qualität der Falschmünzen immer schlecher wird. </button>
+    <button data-correct="false">c) es ein neues technisches Gerät dafür gibt.</button>
+
+
+    <!-- سؤال 3 -->
+    <p class="question-text">3)Die meisten gefälschten Geldscheine werden</p>
+    <button data-correct="false">a)bereits bei den Fälschern gefunden. </button>
+    <button data-correct="true">b) von Kassierern in Banken und Läden entdeckt.   </button>
+    <button data-correct="false">c) von Privatleuten am Geldautomaten entdeckt.</button>
+
+
+    <!-- سؤال 4 -->
+    <p class="question-text">4)Man bekommt Falschgeld nur selten zu sehen, da</p>
+    <button data-correct="false">a) das Geld oft nur in Banktresoren liegt. </button>
+    <button data-correct="false">b)die Fälscher mit Kassierern in Geschäften zusammenarbeiten. </button>
+    <button data-correct="true">c)  die Wahrscheinlichkeit sehr niedrig ist.</button>
+
+   <!-- سؤال 5 -->
+    <p class="question-text">5) Künftig wird die Herstellung von Falschgeld noch schwieriger, weil </p>
+    <button data-correct="false">a)an den Ladenkassen alle Scheine gescannt werden.</button>
+    <button data-correct="true">b)  beim Druck Farben verwendet werden, die man nicht kopieren kann.</button>
+    <button data-correct="false">c)Münzen mit Mikrochips versehen werden.</button>
+
+
+    <p class="feedback"></p>
+</div>
+
+
+
+<h1>Lesen B2 -Wie zwei US - Teenager Millionäre wurden- Teil 2</h1>
+
+<div class="quiz-container">
+    <p>
+       Wie zwei US - Teenager Millionäre wurden
+Märchenwelt Web 2.0 : Catherine und David Cook waren 15 und 16 , als ihnen beim Blättern im Highschool - Jahrbuch eine Idee kam . Eine Internetseite, zum Flirten und Lästern, wie ein Schulhof für Ehemalige. Sie erfanden „ MyYearbook.com , die Seite, die sie reich gemacht hat . Es muss irgendwann zwischen Mathe - Hausaufgaben und Abendessen gewesen sein : Catherine Cook, 15, liegt auf dem Bett und blättert das aktuelle Jahrbuch ihrer Highschool in Skillman, New Jersey, durch . Sie schlägt die Seite auf, auf der ihr Schwarm zu sehen ist . Seit einem Jahr ist sie heimlich in ihn verliebt . Um seinen Kopf hat sie ein pink - farbenes Herz gemalt. Schon zig Mal hat sie diese Seite ange schaut, ganz abgegriffen ist das Papier . Jetzt ist er weg, hat seinen Abschluss gemacht, studiert an einem College. Seitdem hört sie nichts mehr von ihm, keine neuen Infos, keine neuen Fotos. Wie praktisch wäre ein digitales Jahrbuch - ein Netzwerk, in dem man den Weg der ehemaligen Mit schüler verfolgen , mit aktuellen Freunden chatten , den süßen Typ aus der Parallelklasse
+unverbindlich anschreiben und mit Freundinnen lästern kann ... Catherine erzählt ihrem 16 - jährigen Bruder David von der Idee . Er ist begeistert : Ein Jahrbuch 2.0 . Eine digitale Version der Kladde, die zum Schuljahres ende an die Schüler verkauft wird. Oder einfach : ein „ Facebook" für Highschool - Schüler . Sicher ist diese Idee dem einen oder anderen Schüler vorher auch schon gekommen . Aber Catherine und David Cook haben einen entscheidenden Vorteil : Geoffrey, den großen Bruder mit viel Geld . Sie erzählen ihm von ihrer Idee, er ist begeistert und investiert eine viertel Million Dollar
+    </p>
+
+    <!-- سؤال 1 -->
+    <p class="question-text">1) Zwei US Highschool - Schüler sind </p>
+    <button data-correct="false">a)mit dem Geld ihres Bruders reich geworden. </button>
+    <button data-correct="false">b) durch eine einfache Idee reich geworden</button>
+    <button data-correct="true">c)durch eine einfache Idee und mit der finanziellen Hilfe ihres Bruders reich geworden</button>
+
+
+    <!-- سؤال 2 -->
+    <p class="question-text">2) Ähnliche Internetseiten sind heutzutage</p>
+    <button data-correct="false">a)nur in den USA beliebt.</button>
+    <button data-correct="true">b)sowohl in den USA als auch in Deutschland erfolgreich.</button>
+    <button data-correct="false">c)überall sehr populär.</button>
+
+
+    <!-- سؤال 3 -->
+    <p class="question-text">3)Die Idee von Catherine und David Cook wurde erfolgreich, weil</p>
+    <button data-correct="false">a)sie Treffen für Ex - Schüler im Internet organisiert haben. </button>
+    <button data-correct="true">b) sie eine Internetseite gegründet haben, die ihrem Schulhof ähnlich ist  </button>
+    <button data-correct="false">c) alle für die Schüler wichtigen Sachen auf dieser Seite genauso passieren, als wäre es in der eigenen Schule</button>
+
+
+    <!-- سؤال 4 -->
+    <p class="question-text">4)Die Jugendlichen in den USA benutzen solche Netzwerke</p>
+    <button data-correct="false">a) um über die Highschool - Welt informiert zu sein.</button>
+    <button data-correct="false">b)  um ihre Freizeit virtuell verbringen zu können.</button>
+    <button data-correct="true">c) um mit Freunden chatten zu können</button>
+
+   <!-- سؤال 5 -->
+    <p class="question-text">5)  Catherine ist </p>
+    <button data-correct="false">a)  als Studentin an der Georgetown University bereits Millionärin.</button>
+    <button data-correct="true">b) noch immer an ihrer Seite angemeldet.</button>
+    <button data-correct="false">c)mit den 3065 Jungs auf ihrer Profilseite beschäftis any.org</button>
+
+
+    <p class="feedback"></p>
+
+</div>
+
+<h1>Lesen B2 -Volkskrankenheit Rückenschmerzen - Ursache und Therapie- Teil 2</h1>
+
+<div class="quiz-container">
+    <p>
+      Volkskrankenheit Rückenschmerzen - Ursache und Therapie
+Rückenschmerzen sind zu einer teuren Volkskrankheit geworden. in Deutschland sind sie der zweithäufigste
+Grund für Arztbesuche. Statisch gesehen klagen etwa 27 Prozent der Männer und 40 Prozent der Frauen über
+Rückenschmerzen, etwa 70 Prozent geben an, mindestens einmal im Jahr darunter zu leiden.
+Wie entstehen Rückenschmerzen überhaupt? Meist sind die Knochen der Wirbelsäule nicht ursächlich f ü r d e n
+Schmerz verantwortlich. So kommt e s häufig durch Verenkungen oder Fehlbelastungen wie z.B. Sitzende
+Schreibtätigkeit oder unsachgerechtes Tragen und Heben zu schmerzhaften Verspanungen der
+Rückenmuskulatur, wodurch benachbarte Nerven gereizt werden. Zunächst gelangt der akute Schmerzreiz über
+Nervenbahnen ins Rückenmark und von dort aus ins Gehirn, wo der Schmerz weiterverarbeitet wird. Beim
+chronischen Schmerz hingegen kann die Ursache langst schon beseitigt sein, die Nervenzellen aber melden dem
+Gehirn immer noch Schmerzen, wo gar keine sind, weil sie im Gehirn regelrecht eingebrannt werden, wenn sie
+nach einer bestimmten Zeit nicht beseitigt sind.
+    </p>
+
+    <!-- سؤال 1 -->
+    <p class="question-text">1) Die Volkskrankheit Rückenschmerzen </p>
+    <button data-correct="false">a)befallt 70% der Bevökerung mindedtend einmal in ihrem Leben. </button>
+    <button data-correct="true">b) kann durch eine vielzahl von Faktoren ausgelöst werden.</button>
+    <button data-correct="false">c)wird von meisten Patienten als Grund für einen Arztbesuch genannt</button>
+
+
+    <!-- سؤال 2 -->
+    <p class="question-text">2)  Rückenbeschwerden</p>
+    <button data-correct="true">a)entstehen, weil angespannte Muskeln auf nahegelegene Nervenenden drücker</button>
+    <button data-correct="false">b)kommen in allen Alterstufen gleichmäßig vor.</button>
+    <button data-correct="false">c) sind überwiegend auf Schäden am Skelett zurückzuführen.</button>
+
+
+    <!-- سؤال 3 -->
+    <p class="question-text">3) Bandscheibenvorfalle</p>
+    <button data-correct="false">a)in der Lendenwirbelsäule haben in den letzten Jahren abgenommen. </button>
+    <button data-correct="true">b)  können zu Depressionen führen. </button>
+    <button data-correct="false">c) wirken sich in der Regel nicht negativ auf die körperliche Leistungsfähigkeit.</button>
+
+
+    <!-- سؤال 4 -->
+    <p class="question-text">4)Abnutzungserscheinungen am Skelett</p>
+    <button data-correct="true">a) können durch verschiedene Erkrankungen hervorgerufen werden.</button>
+    <button data-correct="false">b)lassen sich häufig auf eine falsche Ernährung zurückführen.</button>
+    <button data-correct="false">c)   treten heutzutage verstärkt bei Jugendlichen auf.</button>
+
+   <!-- سؤال 5 -->
+    <p class="question-text">5)   Wer Rückenschmerzen hat, </p>
+    <button data-correct="false">a) sollte als Erstes einen Psychologen aufsuchen.</button>
+    <button data-correct="true">b) sollte nicht zu lange mit dem Arztbesuch warten.</button>
+    <button data-correct="false">c) wird von der Krankenkasse verpflichtet, an einer Rückenschule teilzunehmen.</button>
+
+
+    <p class="feedback"></p>
+</div>
+
+<h1>Lesen B2 -mehrsprachig- Teil 2</h1>
+
+<div class="quiz-container">
+    <p>
+       mehrsprachig
+    </p>
+
+    <!-- سؤال 1 -->
+    <p class="question-text">1) Die Psychologin meint, dass mehrsprachig erzogene Kinder  </p>
+    <button data-correct="false">a)häufig mit dem Erlernen mehrerer Sprachen überfordert sind.  </button>
+    <button data-correct="false">b) kommunizieren, ohne die Regelwerke der Sprachen zu durchschauen. </button>
+    <button data-correct="true">c)mehr Offenheit und Flexibilität in ihrem Verhalten zeigen.</button>
+
+
+    <!-- سؤال 2 -->
+    <p class="question-text">2)  Susanne Hilt</p>
+    <button data-correct="true">a)äußert Kritik an bestimmten Erziehungsabsichten der Eltern</button>
+    <button data-correct="false">b)ist davon überzeugt, dass mehrsprachige Erziehung in jedem Fall Erfolg bringt.</button>
+    <button data-correct="false">c) meint, dass man Mehrsprachigkeit nur durch Kontakte zu Muttersprachlern erreichen kann.</button>
+
+
+    <!-- سؤال 3 -->
+    <p class="question-text">3) Damit ein Kind mehrsprachig aufwächst,</p>
+    <button data-correct="false">a)muss die Sprachvermittlung so früh wie möglich anfangen.</button>
+    <button data-correct="false">b) reicht es, im Grundschulalter mit der Zweitsprache zu beginnen.  </button>
+    <button data-correct="true">c) sollte unbedingt im Kindergarten mit der Sprachvermittlung begonnen werden.</button>
+
+
+    <!-- سؤال 4 -->
+    <p class="question-text">4)Mehrsprachige Erziehung gelingt, wenn</p>
+    <button data-correct="false">a) der Sprachunterricht konsequent durchgeführt wird</button>
+    <button data-correct="true">b) die Sprachen spontan variiert werden.</button>
+    <button data-correct="false">c)  man die zweite oder dritte Sprache wiederholt und ungezwungen spricht.</button>
+
+   <!-- سؤال 5 -->
+    <p class="question-text">5)Sollten Kinder nur ab und zu Kontakt zur Zweitsprache haben,</p>
+    <button data-correct="false">a) kann dies zu großen Unsicherheiten bei der Sprachverwendung führen. </button>
+    <button data-correct="false">b)  könnte es zu einer Störung der Sprachentwicklung kommen. </button>
+    <button data-correct="true">c)wird auf jeden Fall eine Neigung zum Sprachenlernen begünstigt.</button>
+
+
+    <p class="feedback"></p>
+</div>
+<!-- زر النتيجة النهائية -->
+<div style="background:#fff;padding:20px;margin-top:20px;border-radius:8px;">
+    <button id="show-result-2">إظهار النتيجة النهائية للتمرين 2</button>
+    <p id="score-2" style="font-weight:bold;"></p>
+</div>
+
+<script>
+document.querySelectorAll(".quiz-container").forEach(container => {
+    container.querySelectorAll("button[data-correct]").forEach(btn => {
+        btn.onclick = () => {
+            const siblings = btn.parentElement.querySelectorAll("button[data-correct]");
+            siblings.forEach(s => s.classList.remove("selected"));
+            btn.classList.add("selected");
+        };
+    });
+});
+
+document.getElementById("show-result-2").onclick = function() {
+    const correctButtons = document.querySelectorAll('.quiz-container button[data-correct="true"]');
+    const allButtons = document.querySelectorAll('.quiz-container button[data-correct]');
+    let score = 0;
+
+    correctButtons.forEach(btn => {
+        if (btn.classList.contains("selected")) {
+            score++;
+        }
+    });
+
+    allButtons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.dataset.correct === "true") {
+            btn.style.backgroundColor = "lightgreen";
+        } else if (btn.classList.contains("selected") && btn.dataset.correct === "false") {
+            btn.style.backgroundColor = "#ff7f7f";
+        }
+    });
+
+    const total = correctButtons.length;
+    document.getElementById("score-2").textContent = `النقاط: ${score * 5} / ${total * 5}`;
+};
+</script>
+
+<div id="quiz-area-3"></div>
+</div>
+<body>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Teil 3</title>
+<style>
+body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; background-color: #f5f5f5; }
+h1 { text-align: center; margin-bottom: 20px; }
+.question { background-color: #ffe0b2; padding: 15px; margin-bottom: 15px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.question p { margin-bottom: 10px; }
+.question label { display: block; margin-bottom: 5px; cursor: pointer; background-color: #fff; padding: 5px; border-radius: 3px; }
+.question label.selected { background-color: #ddd; }
+.question label.correct { background-color: #c8e6c9; }
+.question label.incorrect { background-color: #ffcdd2; }
+button { padding: 10px 20px; font-size: 16px; cursor: pointer; border: none; border-radius: 5px; background-color: #2196F3; color: #fff; }
+button:hover { background-color: #1976D2; }
+#result-container { margin-top: 20px; padding: 15px; background-color: #fff; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: none; }
+</style>
+</head>
+<body>
+
+<h1> Teil 3</h1>
+
+<div id="quiz-area">
+
+<!-- Question 1 -->
+<div class="question" data-correct="3">
+  <h3>Text 1:Auf unserer Homepage finden Sie nicht nur aktuelle Wetterberichte fur Ihren Wohnort, sondern auch verlässliche Vorhersagen für Ihre Region, für Europa und die ganze Welt. Wir geben laufend zeitnahe Unwetterwarnungen und stündlich aktualisierte Daten zu Schneehöhen und Wasserpegel. Allergiker und wetterfühlige Menschen bekommen bei uns gesundheitsbezogene Informationen zu Biowetter, Pollenflug oder Ozonwerten Uber unsere Seite haben Sie Zugang zu einem dichten Netz von Webcams in ganz Deutschland und den Grenzregionen. Durch eine Mitgliedschaft bei WetAkt.com profitieren Sie von unseren zahlreichen Apps: >>mehr</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Nachbar sucht ein illustriertes Buch, um Insektenarten erkennen zu können.</label>
+  <label><input type="radio" name="q1" value="2">   Ein Sturm hat Ihr Auto beschädigt. Sie möchten wissen, was Sie nun machen sollen</label>
+  <label><input type="radio" name="q1" value="3">   Eine Bekannte fährt in Urlaub und möchte wissen, wie das Wetter in Italien ist.</label>
+  <label><input type="radio" name="q1" value="4">   Freunde von Ihnen möchten auf einer Reise im Ausland an Weinproben teilnehmen</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Sohn möchte eine Weinbauschule besuchen.</label>
+  <label><input type="radio" name="q1" value="6">   Ihre Freundin interessiert sich für Bio-Weine und möchte Reisen und Arbeiten verbin</label>
+  <label><input type="radio" name="q1" value="7">  Sie möchten gerne mehr über die Lebensbedingungen bei extremer Kälte erfahren.</label>
+  <label><input type="radio" name="q1" value="8">Sie planen für den Kindergeburtstag Ihrer Tochter einen lehrreichen Nachmittag.</label>
+  <label><input type="radio" name="q1" value="9">    Sie sollen im Internet günstigen Wein für ein Familienfest bestellen.</label>
+  <label><input type="radio" name="q1" value="10">   Sie suchen Informationen über den Klimawandel.</label>
+</div>
+
+<!-- Question 2 -->
+<div class="question" data-correct="0">
+<h3>Text 2:Die beiden letzten Tage waren für die Winzer eine Katastrophe. Nachdem der Frühling überdurchschnittlich warm gewesen war, entfalteten sich die Reben viel früher als sonst.
+Deshalb traf der jüngste Kälteeinbruch de Blüten und knospen besonders stark. Im Norden und Osten Frankreichs, in Deutschland und in der Schweiz wurden Temperaturen bis zu minus 8 Grad gemessen. Selbst in Italien, vor allem in der Toskana, wurden Minusgrade verzeichnet. Der Frost hat in der Chianti-Region große Schäden angerichtet Details zur Entschädigung für Frostschäden im Weinbau finden Sie hier</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Nachbar sucht ein illustriertes Buch, um Insektenarten erkennen zu können.</label>
+  <label><input type="radio" name="q1" value="2">   Ein Sturm hat Ihr Auto beschädigt. Sie möchten wissen, was Sie nun machen sollen</label>
+  <label><input type="radio" name="q1" value="3">   Eine Bekannte fährt in Urlaub und möchte wissen, wie das Wetter in Italien ist.</label>
+  <label><input type="radio" name="q1" value="4">   Freunde von Ihnen möchten auf einer Reise im Ausland an Weinproben teilnehmen</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Sohn möchte eine Weinbauschule besuchen.</label>
+  <label><input type="radio" name="q1" value="6">   Ihre Freundin interessiert sich für Bio-Weine und möchte Reisen und Arbeiten verbin</label>
+  <label><input type="radio" name="q1" value="7">  Sie möchten gerne mehr über die Lebensbedingungen bei extremer Kälte erfahren.</label>
+  <label><input type="radio" name="q1" value="8">Sie planen für den Kindergeburtstag Ihrer Tochter einen lehrreichen Nachmittag.</label>
+  <label><input type="radio" name="q1" value="9">    Sie sollen im Internet günstigen Wein für ein Familienfest bestellen.</label>
+  <label><input type="radio" name="q1" value="10">   Sie suchen Informationen über den Klimawandel.</label>
+</div>
+<!-- Question 3 -->
+<div class="question" data-correct="6">
+<h3>Text 3:Wir bauen seit vier Generationen Wein an und haben vor einigen Jahren auf ökologischen Weinbau umgestellt. Unser Weingut liegt in den sanften Hügeln Apuliens. Für die Weinernte im Oktober suchen wir Helfer im Austausch gegen Verpflegung und Unterkunft An fünf Tagen pro Woche hilfst du bei allen Tatigkeiten rund um den Wein. An deinen freien Tagen kannst du die wunderschöne Gegend erkunden. Du wohnst in einem eigenen Zimmer und hast auf Wunsch Familienanschluss. Neben Italienisch sprechen wir auch Deutsch und Englisch. Kontaktformular</label>
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Nachbar sucht ein illustriertes Buch, um Insektenarten erkennen zu können.</label>
+  <label><input type="radio" name="q1" value="2">   Ein Sturm hat Ihr Auto beschädigt. Sie möchten wissen, was Sie nun machen sollen</label>
+  <label><input type="radio" name="q1" value="3">   Eine Bekannte fährt in Urlaub und möchte wissen, wie das Wetter in Italien ist.</label>
+  <label><input type="radio" name="q1" value="4">   Freunde von Ihnen möchten auf einer Reise im Ausland an Weinproben teilnehmen</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Sohn möchte eine Weinbauschule besuchen.</label>
+  <label><input type="radio" name="q1" value="6">   Ihre Freundin interessiert sich für Bio-Weine und möchte Reisen und Arbeiten verbin</label>
+  <label><input type="radio" name="q1" value="7">  Sie möchten gerne mehr über die Lebensbedingungen bei extremer Kälte erfahren.</label>
+  <label><input type="radio" name="q1" value="8">Sie planen für den Kindergeburtstag Ihrer Tochter einen lehrreichen Nachmittag.</label>
+  <label><input type="radio" name="q1" value="9">    Sie sollen im Internet günstigen Wein für ein Familienfest bestellen.</label>
+  <label><input type="radio" name="q1" value="10">   Sie suchen Informationen über den Klimawandel.</label>
+</div>
+<!-- Question 4 -->
+<div class="question" data-correct="7">
+<h3>Text 4:23. November: Vortrag Zeinab Schmidt-Hussain, Dominikanerhaus, Stadtplatz 18.
+Die Klimaforscherin und Meteorologin Zeinab Schmidt-Hussain ist seit Anfang des Jahres die neue Leiterin des Silberberg-Observatoriums. Die junge Wissenschaftlerin hat bereits viel beachtete Forschungsergebnisse für unterschiedliche Bereiche der Klima- und Wetterkunde vorgelegt. In ihrem Vortrag spricht sie über ihre Zeit an einer Forschungsstation am Südpol, in der sie zwei Jahre verbracht hat. Sie zeigt außergewöhnliche Aufnahmen und berichtet dabei vom Alltag und den Arbeitsbedingungen bei Temperaturen, die auch im Sommer nicht über minus 40 Grad Celsius steigen. Beginn ist um 20:00 Uhr.</p>
+ <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Nachbar sucht ein illustriertes Buch, um Insektenarten erkennen zu können.</label>
+  <label><input type="radio" name="q1" value="2">   Ein Sturm hat Ihr Auto beschädigt. Sie möchten wissen, was Sie nun machen sollen</label>
+  <label><input type="radio" name="q1" value="3">   Eine Bekannte fährt in Urlaub und möchte wissen, wie das Wetter in Italien ist.</label>
+  <label><input type="radio" name="q1" value="4">   Freunde von Ihnen möchten auf einer Reise im Ausland an Weinproben teilnehmen</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Sohn möchte eine Weinbauschule besuchen.</label>
+  <label><input type="radio" name="q1" value="6">   Ihre Freundin interessiert sich für Bio-Weine und möchte Reisen und Arbeiten verbin</label>
+  <label><input type="radio" name="q1" value="7">  Sie möchten gerne mehr über die Lebensbedingungen bei extremer Kälte erfahren.</label>
+  <label><input type="radio" name="q1" value="8">Sie planen für den Kindergeburtstag Ihrer Tochter einen lehrreichen Nachmittag.</label>
+  <label><input type="radio" name="q1" value="9">    Sie sollen im Internet günstigen Wein für ein Familienfest bestellen.</label>
+  <label><input type="radio" name="q1" value="10">   Sie suchen Informationen über den Klimawandel.</label>
+</div>
+
+<!-- Question 5 -->
+<div class="question" data-correct="9">
+<h3>Text 5:Sie sind auf der Suche nach dem besten Preis-Leistungs-Verhältnis? Dann sind Sie in unserem Online-Shop genau richtig! Bei uns finden Sie Sonderpreise, ohne auf Qualität verzichten zu müssen. Von Moselweinen bis zu französischem Rotwein wir halten das ganze Jahr über eine große Auswahl an attraktiven Sonderangeboten bereit. Wie das möglich ist? Wir kaufen große Mengen günstig ein und geben den niedrigen Preis an Sie weiter. Bei manchen Sorten sparen Sie bis zu 40 Prozent im Vergleich zum Preis im Geschäft. weiterlesen</p>
+ <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Nachbar sucht ein illustriertes Buch, um Insektenarten erkennen zu können.</label>
+  <label><input type="radio" name="q1" value="2">   Ein Sturm hat Ihr Auto beschädigt. Sie möchten wissen, was Sie nun machen sollen</label>
+  <label><input type="radio" name="q1" value="3">   Eine Bekannte fährt in Urlaub und möchte wissen, wie das Wetter in Italien ist.</label>
+  <label><input type="radio" name="q1" value="4">   Freunde von Ihnen möchten auf einer Reise im Ausland an Weinproben teilnehmen</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Sohn möchte eine Weinbauschule besuchen.</label>
+  <label><input type="radio" name="q1" value="6">   Ihre Freundin interessiert sich für Bio-Weine und möchte Reisen und Arbeiten verbin</label>
+  <label><input type="radio" name="q1" value="7">  Sie möchten gerne mehr über die Lebensbedingungen bei extremer Kälte erfahren.</label>
+  <label><input type="radio" name="q1" value="8">Sie planen für den Kindergeburtstag Ihrer Tochter einen lehrreichen Nachmittag.</label>
+  <label><input type="radio" name="q1" value="9">    Sie sollen im Internet günstigen Wein für ein Familienfest bestellen.</label>
+  <label><input type="radio" name="q1" value="10">   Sie suchen Informationen über den Klimawandel.</label>
+</div>
+
+<!-- Question 7 -->
+<div class="question" data-correct="0">
+<h3>Text 6 Die afrikanische Schlafkrankheit wird durch die Tsetsefliege auf Tiere und Menschen übertragen. Die Krankheit, die mit Nervenschädigungen und hohem Fieber verbunden ist, kann zum Tod führen. Ein Forscherteam zeigte nun, wie sich die Schlafkrankheit durch den Klimawandel weiter ausdehnen könnte. Diese Wissenschaftier gingen davon aus, dass sich die Erde in den nächsten Jahrzehnten um mehr als fünf Grad erwärmen wird. Damit könnte die setseflege in Gebiete vordringen, die bisher zu kalt waren Hiec geht es zu dem Artikel.</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Nachbar sucht ein illustriertes Buch, um Insektenarten erkennen zu können.</label>
+  <label><input type="radio" name="q1" value="2">   Ein Sturm hat Ihr Auto beschädigt. Sie möchten wissen, was Sie nun machen sollen</label>
+  <label><input type="radio" name="q1" value="3">   Eine Bekannte fährt in Urlaub und möchte wissen, wie das Wetter in Italien ist.</label>
+  <label><input type="radio" name="q1" value="4">   Freunde von Ihnen möchten auf einer Reise im Ausland an Weinproben teilnehmen</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Sohn möchte eine Weinbauschule besuchen.</label>
+  <label><input type="radio" name="q1" value="6">   Ihre Freundin interessiert sich für Bio-Weine und möchte Reisen und Arbeiten verbin</label>
+  <label><input type="radio" name="q1" value="7">  Sie möchten gerne mehr über die Lebensbedingungen bei extremer Kälte erfahren.</label>
+  <label><input type="radio" name="q1" value="8">Sie planen für den Kindergeburtstag Ihrer Tochter einen lehrreichen Nachmittag.</label>
+  <label><input type="radio" name="q1" value="9">    Sie sollen im Internet günstigen Wein für ein Familienfest bestellen.</label>
+  <label><input type="radio" name="q1" value="10">   Sie suchen Informationen über den Klimawandel.</label>
+</div>
+
+<!-- Question 8 -->
+<!-- Text 7 -->
+<div class="question" data-correct="0">
+<h3>Text 7:Mit Temperaturen von bis zu minus 20 Grad und starken Sturmböen herrschen in weiten Teilen Europas extreme Winterbedingungen. Unter dem Einfluss des heftigen Windes wurden n den letzten Tagen Fahrbahnen zugeweht, und stellenweise türmt sich der Schnee meterhoch. Autos blieben liengen, und vielerorts mussten die Rettungskräfte ausrücken, um Menschen aus ihren Fahrzeugen zu befreien. Brücken und Straßen mussten komplett gespertt, der Fährenverkehr zu den Inseln eingestellt werden. In manchen Gegenden ist die Stromversorgung vollständig zusammengebrochen. Es scheint wie ein Wunder, dass unter diesen Bedingungen noch keine Opfer zu beklagen sind.</p>
+
+   <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Nachbar sucht ein illustriertes Buch, um Insektenarten erkennen zu können.</label>
+  <label><input type="radio" name="q1" value="2">   Ein Sturm hat Ihr Auto beschädigt. Sie möchten wissen, was Sie nun machen sollen</label>
+  <label><input type="radio" name="q1" value="3">   Eine Bekannte fährt in Urlaub und möchte wissen, wie das Wetter in Italien ist.</label>
+  <label><input type="radio" name="q1" value="4">   Freunde von Ihnen möchten auf einer Reise im Ausland an Weinproben teilnehmen</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Sohn möchte eine Weinbauschule besuchen.</label>
+  <label><input type="radio" name="q1" value="6">   Ihre Freundin interessiert sich für Bio-Weine und möchte Reisen und Arbeiten verbin</label>
+  <label><input type="radio" name="q1" value="7">  Sie möchten gerne mehr über die Lebensbedingungen bei extremer Kälte erfahren.</label>
+  <label><input type="radio" name="q1" value="8">Sie planen für den Kindergeburtstag Ihrer Tochter einen lehrreichen Nachmittag.</label>
+  <label><input type="radio" name="q1" value="9">    Sie sollen im Internet günstigen Wein für ein Familienfest bestellen.</label>
+  <label><input type="radio" name="q1" value="10">   Sie suchen Informationen über den Klimawandel.</label>
+</div>
+
+<!-- Question 9 -->
+<div class="question" data-correct="4">
+<h3>Text 8:Für Liebhaber französischer Weine, die es individuell mögen: Wir planen und organisieren für Sie maßgeschneiderte Urlaubsreisen in die bedeutendsten Weinbaugebiete Frankreichs, zum Beispiel nach Burgund, Bordeaux oder in die Champagne. Zu unseren Partner betrieben gehören nicht nur große Namen, sondern auch kleinere Winzer. Unsere Unterkunftsmöglichkeiten reichen von einfachen Gästehäusern in kleinen Weindörfern bis zum luxuriösen 5-Sterne-Hotel. Besichtigen Sieberühmte Weingüter, erfahren Sie Interessantes rund um den Weinbau verkosten Sie die besten Weine und kaufen Sie Ihren Lieblingswein direkt vom Produzenten. Zu den Reisezielen</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Nachbar sucht ein illustriertes Buch, um Insektenarten erkennen zu können.</label>
+  <label><input type="radio" name="q1" value="2">   Ein Sturm hat Ihr Auto beschädigt. Sie möchten wissen, was Sie nun machen sollen</label>
+  <label><input type="radio" name="q1" value="3">   Eine Bekannte fährt in Urlaub und möchte wissen, wie das Wetter in Italien ist.</label>
+  <label><input type="radio" name="q1" value="4">   Freunde von Ihnen möchten auf einer Reise im Ausland an Weinproben teilnehmen</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Sohn möchte eine Weinbauschule besuchen.</label>
+  <label><input type="radio" name="q1" value="6">   Ihre Freundin interessiert sich für Bio-Weine und möchte Reisen und Arbeiten verbin</label>
+  <label><input type="radio" name="q1" value="7">  Sie möchten gerne mehr über die Lebensbedingungen bei extremer Kälte erfahren.</label>
+  <label><input type="radio" name="q1" value="8">Sie planen für den Kindergeburtstag Ihrer Tochter einen lehrreichen Nachmittag.</label>
+  <label><input type="radio" name="q1" value="9">    Sie sollen im Internet günstigen Wein für ein Familienfest bestellen.</label>
+  <label><input type="radio" name="q1" value="10">   Sie suchen Informationen über den Klimawandel.</label>
+<!-- Question 9 -->
+<div class="question" data-correct="8">
+<h3>Text 9:Das Städtische Museum beherbergt auch eine bedeutende Insektensammlung. Der Hobby-Insektenforscher Rüdiger Wildhaber hat sie seiner Heimatstadt vermacht. In den Schaukästen und auf vergrößerten Fotos können die Besucher die unglaubliche Formen- und Farbenvielfalt der Insekten bewundern. Bei den Jüngsten besonders beliebt sind die beiden übergroßen Modelle einer Biene und eines Marienkäfers. In kind gerechten Vorträgen erzählen unsere Mitarbeiterinnen und Mitarbeiter täglich von 15:00 bis 17:00 Uhr Wissenswertes über die spannende Welt der Insekten, die artenreichste Klasse der Tiere. Themen und Termine finden Sie hier</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Nachbar sucht ein illustriertes Buch, um Insektenarten erkennen zu können.</label>
+  <label><input type="radio" name="q1" value="2">   Ein Sturm hat Ihr Auto beschädigt. Sie möchten wissen, was Sie nun machen sollen</label>
+  <label><input type="radio" name="q1" value="3">   Eine Bekannte fährt in Urlaub und möchte wissen, wie das Wetter in Italien ist.</label>
+  <label><input type="radio" name="q1" value="4">   Freunde von Ihnen möchten auf einer Reise im Ausland an Weinproben teilnehmen</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Sohn möchte eine Weinbauschule besuchen.</label>
+  <label><input type="radio" name="q1" value="6">   Ihre Freundin interessiert sich für Bio-Weine und möchte Reisen und Arbeiten verbin</label>
+  <label><input type="radio" name="q1" value="7">  Sie möchten gerne mehr über die Lebensbedingungen bei extremer Kälte erfahren.</label>
+  <label><input type="radio" name="q1" value="8">Sie planen für den Kindergeburtstag Ihrer Tochter einen lehrreichen Nachmittag.</label>
+  <label><input type="radio" name="q1" value="9">    Sie sollen im Internet günstigen Wein für ein Familienfest bestellen.</label>
+  <label><input type="radio" name="q1" value="10">   Sie suchen Informationen über den Klimawandel.</label>
+</div>
+
+<!-- Question 9 -->
+<div class="question" data-correct="2">
+<h3>Text 10:Der Sturm deckt das Dach Ihres Wohnhauses ab, nach den heftigen Regenfällen steht das Wasser in Ihrem Keller, oder die Schneelawine von Ihrem Dach verletzt Passanten:
+Unwetterschäden können sehr teuer werden. Wir helfen Ihnen, sich so gut wie möglich dagegen zu schützen. Erfahren Sie hier, welche Versicherungen wir Ihnen anbieten. Das Wetter können Sie nicht ändern, aber Sie können dazu beitragen, Schäden zu vermeiden. Hier lesen Sie, wie Sie Unwetterschäden vorbeugen können. Was tun, wenin doch ein Schaden auftritt? Das Vorgehen im Schadensfall erklären wir hier.</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Nachbar sucht ein illustriertes Buch, um Insektenarten erkennen zu können.</label>
+  <label><input type="radio" name="q1" value="2">   Ein Sturm hat Ihr Auto beschädigt. Sie möchten wissen, was Sie nun machen sollen</label>
+  <label><input type="radio" name="q1" value="3">   Eine Bekannte fährt in Urlaub und möchte wissen, wie das Wetter in Italien ist.</label>
+  <label><input type="radio" name="q1" value="4">   Freunde von Ihnen möchten auf einer Reise im Ausland an Weinproben teilnehmen</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Sohn möchte eine Weinbauschule besuchen.</label>
+  <label><input type="radio" name="q1" value="6">   Ihre Freundin interessiert sich für Bio-Weine und möchte Reisen und Arbeiten verbin</label>
+  <label><input type="radio" name="q1" value="7">  Sie möchten gerne mehr über die Lebensbedingungen bei extremer Kälte erfahren.</label>
+  <label><input type="radio" name="q1" value="8">Sie planen für den Kindergeburtstag Ihrer Tochter einen lehrreichen Nachmittag.</label>
+  <label><input type="radio" name="q1" value="9">    Sie sollen im Internet günstigen Wein für ein Familienfest bestellen.</label>
+  <label><input type="radio" name="q1" value="10">   Sie suchen Informationen über den Klimawandel.</label>
+</div>
+
+
+<!-- Question 10 -->
+<div class="question" data-correct="0">
+<h3>Text 11:Weinverkostung- am 15. November,von 15.00 bis 19,00 Uhr, laden wir Genießer, Weinkenner und Fachleute zu unserer diesjährigen Weinverkostung Wir freuen uns besonders, unseren Besucherinnen und Besuchern einen Riesling vorzustellen, der bei zwei internationalen Wettbewerben ausgezeichnet wurde. Auf unserem Weingut in dem alten Schloss an der Mosel erwarten Sie neben der Verkostung auch attraktive Sonderangebote, die ausschließlich für Besucherinnen und Besucher am Tag der offenen Tür reserviert sind. Weinverkostungen bieten wir auf Wunsch auch an anderen Tagen an. Für Gruppen ab 20 Personen, 30 bis 45 Minuten.</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Nachbar sucht ein illustriertes Buch, um Insektenarten erkennen zu können.</label>
+  <label><input type="radio" name="q1" value="2">   Ein Sturm hat Ihr Auto beschädigt. Sie möchten wissen, was Sie nun machen sollen</label>
+  <label><input type="radio" name="q1" value="3">   Eine Bekannte fährt in Urlaub und möchte wissen, wie das Wetter in Italien ist.</label>
+  <label><input type="radio" name="q1" value="4">   Freunde von Ihnen möchten auf einer Reise im Ausland an Weinproben teilnehmen</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Sohn möchte eine Weinbauschule besuchen.</label>
+  <label><input type="radio" name="q1" value="6">   Ihre Freundin interessiert sich für Bio-Weine und möchte Reisen und Arbeiten verbin</label>
+  <label><input type="radio" name="q1" value="7">  Sie möchten gerne mehr über die Lebensbedingungen bei extremer Kälte erfahren.</label>
+  <label><input type="radio" name="q1" value="8">Sie planen für den Kindergeburtstag Ihrer Tochter einen lehrreichen Nachmittag.</label>
+  <label><input type="radio" name="q1" value="9">    Sie sollen im Internet günstigen Wein für ein Familienfest bestellen.</label>
+  <label><input type="radio" name="q1" value="10">   Sie suchen Informationen über den Klimawandel.</label>
+</div>
+
+<!-- Question 12 -->
+<div class="question" data-correct="1">
+<h3>Text 12: Insektenwelten der neue Insektenführer -in keiner anderen Tiergruppe gibt es so viele Arten wie bei den Insekten. in rund 1500 Einträgen git dieses neue Bestimmungsbuch eine umfassende Ubersicht über die Vielfalt der Insekten, die in Europa anzutreffen sind. Es umfasst Fotos und detaillierte Zeichnungen in Farbe, die die charakteristischen Merkmale der einzelnen Arten hervorheben.Eine Fülle von populanwissenschatlichen Informationen im handlichen Taschenbuchformat - damit ist dieser Führerein Muss für jeden Insektenliebhaber. Blick ins Buch Taschenbuch, 395 Seiten 32, 80 EUR Kaufen</p>
+
+   <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Nachbar sucht ein illustriertes Buch, um Insektenarten erkennen zu können.</label>
+  <label><input type="radio" name="q1" value="2">   Ein Sturm hat Ihr Auto beschädigt. Sie möchten wissen, was Sie nun machen sollen</label>
+  <label><input type="radio" name="q1" value="3">   Eine Bekannte fährt in Urlaub und möchte wissen, wie das Wetter in Italien ist.</label>
+  <label><input type="radio" name="q1" value="4">   Freunde von Ihnen möchten auf einer Reise im Ausland an Weinproben teilnehmen</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Sohn möchte eine Weinbauschule besuchen.</label>
+  <label><input type="radio" name="q1" value="6">   Ihre Freundin interessiert sich für Bio-Weine und möchte Reisen und Arbeiten verbin</label>
+  <label><input type="radio" name="q1" value="7">  Sie möchten gerne mehr über die Lebensbedingungen bei extremer Kälte erfahren.</label>
+  <label><input type="radio" name="q1" value="8">Sie planen für den Kindergeburtstag Ihrer Tochter einen lehrreichen Nachmittag.</label>
+  <label><input type="radio" name="q1" value="9">    Sie sollen im Internet günstigen Wein für ein Familienfest bestellen.</label>
+  <label><input type="radio" name="q1" value="10">   Sie suchen Informationen über den Klimawandel.</label>
+</div>
+
+<!-- باقي الصفحة كاملة -->
+
+<button id="checkAnswers">Ergebnisse anzeigen</button>
+
+<script>
+document.getElementById("checkAnswers").addEventListener("click", function() {
+  const questions = document.querySelectorAll(".question");
+
+  questions.forEach(q => {
+    const correctValue = q.dataset.correct;
+    const inputs = q.querySelectorAll("input[type='radio']");
+
+    inputs.forEach(input => {
+      const label = input.parentElement;
+      label.style.backgroundColor = ""; // نحيد أي لون قديم
+
+      // ✅ إذا الجواب هو الصحيح، نوليه أخضر (سواء اختار المستخدم أو لا)
+      if (input.value === correctValue) {
+        label.style.backgroundColor = "lightgreen";
+      }
+
+      // ❌ إذا المستخدم اختار جواب خاطئ، نوليه أحمر
+      if (input.checked && input.value !== correctValue) {
+        label.style.backgroundColor = "lightcoral";
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
+
+<div id="quiz-area-3"></div>
+</div>
+<body>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Teil 3</title>
+<style>
+body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; background-color: #f5f5f5; }
+h1 { text-align: center; margin-bottom: 20px; }
+.question { background-color: #ffe0b2; padding: 15px; margin-bottom: 15px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.question p { margin-bottom: 10px; }
+.question label { display: block; margin-bottom: 5px; cursor: pointer; background-color: #fff; padding: 5px; border-radius: 3px; }
+.question label.selected { background-color: #ddd; }
+.question label.correct { background-color: #c8e6c9; }
+.question label.incorrect { background-color: #ffcdd2; }
+button { padding: 10px 20px; font-size: 16px; cursor: pointer; border: none; border-radius: 5px; background-color: #2196F3; color: #fff; }
+button:hover { background-color: #1976D2; }
+#result-container { margin-top: 20px; padding: 15px; background-color: #fff; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: none; }
+</style>
+</head>
+<body>
+
+<h1> Teil 3</h1>
+
+<div id="quiz-area">
+
+<!-- Question 1 -->
+<div class="question" data-correct="0">
+  <h3>Text 1:Wenn Milchprodukte Bauchweh bereiten - viele Erwachsene, auch Kinder, kennen das Problem:
+Ein Stück Torte, eine Kugel Eis oder ein Glas Milch, und bald machen sich Bauchschmerzen und Verdauungsprobleme bemerkbar. Das kann ein Zeichen fur Laktoseintoleranz sein.
+Laktose ist der in Milch und Milchprodukten enthaltene Zucker.
+Die Unverträglichkeit gegenüber Laktose ist eine der am Weitesten verbreiteten Nahrungsmittelunverträglichkeiten.
+Rund um das T'hema Laktoseunverträglichkeit beantworten Ihnen in diesem Forum zwei Kinderärzte Ihre Fragen. Häufig gestellte Fragen: FAQ Mehr Infos? Stellen Sie hier Ihre Frage.</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Bekannter sucht eine Haushaltshilfe, die manchmal im Garten hilft</label>
+  <label><input type="radio" name="q1" value="2">   Eine Bekannte möchte lernen, wie man Schaufenster gestaltet.</label>
+  <label><input type="radio" name="q1" value="3">   Eine Freundin möchte eine besondere Party für ihre siebenjährige Tochter organisierer</label>
+  <label><input type="radio" name="q1" value="4">   Eine Freundin möchte einmal einen Tag lang in einer Bäckerei arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Neffe liest gerne und möchte sein Hobby zu seinem Benuf machen</label>
+  <label><input type="radio" name="q1" value="6"> Ihre Mutter braucht jemanden, der im Haushalt hilft und manchmal kocht</label>
+  <label><input type="radio" name="q1" value="7">  Ihre Nachbarin sucht eine Stelle als Haushaltshilfe.</label>
+  <label><input type="radio" name="q1" value="8"> Ihre Tochter mag Cupcakes. Sie sucht nach einem Buch mit leckeren Rezepten.</label>
+  <label><input type="radio" name="q1" value="9">    Sie möchten für Ihren Sohn eine Geburtstagstorte bestellen. Ihr Sohn verträgt keine Lak</label>
+  <label><input type="radio" name="q1" value="10">   Sie möchten in Ihrem Haushalt weniger Plastik verwenden.</label>
+</div>
+
+<!-- Question 2 -->
+<div class="question" data-correct="10">
+<h3>Text 2:Die Produktion und der Verbrauch von Kunststoff steigen Weltweit offenbar unauf halt sam an. Kunststoff ist allgegenwärtig, und wir können uns ein Leben ohne ihn kaum mehr vorstellen.
+Dabei ist es gar nicht so schwer, den Verpackungsmüll gering zu halten.
+Unsere Redaktion hat sich einige Gedanken dazu gemacht, wie der Verzicht auf Kunststoff im eigenen Haushalt schritt weise gelingen kann. Hier präsentieren wir die Ergebnisse und hoffen, dass möglichst viele Nutzer unsere Vorschläge auf greif en werden.
+Ideen für weniger Kunststoff im Haushalt » ansehen Wenn ihr weitere gute Ideen habt, teilt sie doch bitte mit uns » teilen</p>
+
+ <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Bekannter sucht eine Haushaltshilfe, die manchmal im Garten hilft</label>
+  <label><input type="radio" name="q1" value="2">   Eine Bekannte möchte lernen, wie man Schaufenster gestaltet.</label>
+  <label><input type="radio" name="q1" value="3">   Eine Freundin möchte eine besondere Party für ihre siebenjährige Tochter organisierer</label>
+  <label><input type="radio" name="q1" value="4">   Eine Freundin möchte einmal einen Tag lang in einer Bäckerei arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Neffe liest gerne und möchte sein Hobby zu seinem Benuf machen</label>
+  <label><input type="radio" name="q1" value="6"> Ihre Mutter braucht jemanden, der im Haushalt hilft und manchmal kocht</label>
+  <label><input type="radio" name="q1" value="7">  Ihre Nachbarin sucht eine Stelle als Haushaltshilfe.</label>
+  <label><input type="radio" name="q1" value="8"> Ihre Tochter mag Cupcakes. Sie sucht nach einem Buch mit leckeren Rezepten.</label>
+  <label><input type="radio" name="q1" value="9">    Sie möchten für Ihren Sohn eine Geburtstagstorte bestellen. Ihr Sohn verträgt keine Lak</label>
+  <label><input type="radio" name="q1" value="10">   Sie möchten in Ihrem Haushalt weniger Plastik verwenden.</label>
+</div>
+<!-- Question 3 -->
+<div class="question" data-correct="4">
+<h3>Text 3:BÄCKEREI - KONDITOREI BROTECKE
+Sacker. Konditor Verkaut . Busmoglichkeiten Du interessierst dich für einen dieser Berufe und
+Hast Freude an Backwaren aller Art . Bist genau, zuverlassig und kreativ Iast Fingerspitzengefühl und bist freundlich? Dann bist du in der BROTECKE genau richtig Neben der ausgezeichneten fachlichen Aus- und Weiterbildung wird bei uns auch der Teamgeist großgeschrieben, so veranstalten wir z. B gemeinsame Exkursionen.
+Interessiert? Du kannst gerne einen Schnuppertag oder ein Praktikum vereinbaren.</label>
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Bekannter sucht eine Haushaltshilfe, die manchmal im Garten hilft</label>
+  <label><input type="radio" name="q1" value="2">   Eine Bekannte möchte lernen, wie man Schaufenster gestaltet.</label>
+  <label><input type="radio" name="q1" value="3">   Eine Freundin möchte eine besondere Party für ihre siebenjährige Tochter organisierer</label>
+  <label><input type="radio" name="q1" value="4">   Eine Freundin möchte einmal einen Tag lang in einer Bäckerei arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Neffe liest gerne und möchte sein Hobby zu seinem Benuf machen</label>
+  <label><input type="radio" name="q1" value="6"> Ihre Mutter braucht jemanden, der im Haushalt hilft und manchmal kocht</label>
+  <label><input type="radio" name="q1" value="7">  Ihre Nachbarin sucht eine Stelle als Haushaltshilfe.</label>
+  <label><input type="radio" name="q1" value="8"> Ihre Tochter mag Cupcakes. Sie sucht nach einem Buch mit leckeren Rezepten.</label>
+  <label><input type="radio" name="q1" value="9">    Sie möchten für Ihren Sohn eine Geburtstagstorte bestellen. Ihr Sohn verträgt keine Lak</label>
+  <label><input type="radio" name="q1" value="10">   Sie möchten in Ihrem Haushalt weniger Plastik verwenden.</label>
+</div>
+<!-- Question 4 -->
+<div class="question" data-correct="1">
+<h3>Text 4:Brauchen Sie Unterstützung im Haushalt?
+Dann schreiben Sie mir Gerne helfe ich Ihnen. Ich arbeite schnell und gründlich, bin ehrlich und zuverlässig mit langjähriger Erfahrung in Privathaushalten. Ich übernehme auch gerne Putzarbeiten in einem Restaurant, Büro, Hotel oder einer Arztpraxis.
+Zusätzlich zu normalen Hausarbeiten wie Saugen, Putzen und Bügeln, erledige ich gerne auch Gartenarbeit. Auf Ihre Nachricht freue ich mich!
+Kontaktformular</p>
+ <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Bekannter sucht eine Haushaltshilfe, die manchmal im Garten hilft</label>
+  <label><input type="radio" name="q1" value="2">   Eine Bekannte möchte lernen, wie man Schaufenster gestaltet.</label>
+  <label><input type="radio" name="q1" value="3">   Eine Freundin möchte eine besondere Party für ihre siebenjährige Tochter organisierer</label>
+  <label><input type="radio" name="q1" value="4">   Eine Freundin möchte einmal einen Tag lang in einer Bäckerei arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Neffe liest gerne und möchte sein Hobby zu seinem Benuf machen</label>
+  <label><input type="radio" name="q1" value="6"> Ihre Mutter braucht jemanden, der im Haushalt hilft und manchmal kocht</label>
+  <label><input type="radio" name="q1" value="7">  Ihre Nachbarin sucht eine Stelle als Haushaltshilfe.</label>
+  <label><input type="radio" name="q1" value="8"> Ihre Tochter mag Cupcakes. Sie sucht nach einem Buch mit leckeren Rezepten.</label>
+  <label><input type="radio" name="q1" value="9">    Sie möchten für Ihren Sohn eine Geburtstagstorte bestellen. Ihr Sohn verträgt keine Lak</label>
+  <label><input type="radio" name="q1" value="10">   Sie möchten in Ihrem Haushalt weniger Plastik verwenden.</label>
+</div>
+
+<!-- Question 5 -->
+<div class="question" data-correct="0">
+<h3>Text 5:Zum 8. Mal findet dieses Jahr im September wiederNieht des Genusses statt. In diesem Rahmen öffnet auch die Bäckerei Holzofen wieder ihre Türen für Groß und Klein.
+Bäckermeister Carlo Menzinger führt durch die Backstube und beantwortet gerne Ihre Fragen rund um die Themen Brot und Backen. Er und sein Team freuen sich darauf, Ihnen das Bäckerhandwerk aus der Nähe zu zeigen.
+Natürlich gibt es auch leckere Kostproben gratis!
+Führungen um 18:00 und 20:00 Uhr, begrenzte Teilnehmerzahl.</p>
+ <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Bekannter sucht eine Haushaltshilfe, die manchmal im Garten hilft</label>
+  <label><input type="radio" name="q1" value="2">   Eine Bekannte möchte lernen, wie man Schaufenster gestaltet.</label>
+  <label><input type="radio" name="q1" value="3">   Eine Freundin möchte eine besondere Party für ihre siebenjährige Tochter organisierer</label>
+  <label><input type="radio" name="q1" value="4">   Eine Freundin möchte einmal einen Tag lang in einer Bäckerei arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Neffe liest gerne und möchte sein Hobby zu seinem Benuf machen</label>
+  <label><input type="radio" name="q1" value="6"> Ihre Mutter braucht jemanden, der im Haushalt hilft und manchmal kocht</label>
+  <label><input type="radio" name="q1" value="7">  Ihre Nachbarin sucht eine Stelle als Haushaltshilfe.</label>
+  <label><input type="radio" name="q1" value="8"> Ihre Tochter mag Cupcakes. Sie sucht nach einem Buch mit leckeren Rezepten.</label>
+  <label><input type="radio" name="q1" value="9">    Sie möchten für Ihren Sohn eine Geburtstagstorte bestellen. Ihr Sohn verträgt keine Lak</label>
+  <label><input type="radio" name="q1" value="10">   Sie möchten in Ihrem Haushalt weniger Plastik verwenden.</label>
+</div>
+
+<!-- Question 7 -->
+<div class="question" data-correct="2">
+<h3>Text 6 Intensivkurs zur Dekorateurin/ zum Dekorateur
+Sie lernen innerhalb von nur vier Wochen, wie man Produkte wirkungsvoll und : ansprechend prasentiert.
+Kursinhalte: Grundzuge der Dekoration .W erkstoffe .Arbeitstechniken .Drapieren, Bespannen und Tapezieren .Licht und Farben Schriften .Preisauszeichnung
+Der Lehrgang richtet sich an Interessentinnen und Interessenten, die selbstständig Auslagen und Verkaufsräume dekorieren wollen. Er schließt mit einer theoretischen und einer schriftlichen Prufung ab.
+Kurstermine
+Für diesen Kurs gibt es unter bestimmten Voraussetzungen Förderungen. Bitte prüfen Sie hier , selbst, ob Sie persönlich die. Voraussetzungen erfüllen.</p>
+
+ <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Bekannter sucht eine Haushaltshilfe, die manchmal im Garten hilft</label>
+  <label><input type="radio" name="q1" value="2">   Eine Bekannte möchte lernen, wie man Schaufenster gestaltet.</label>
+  <label><input type="radio" name="q1" value="3">   Eine Freundin möchte eine besondere Party für ihre siebenjährige Tochter organisierer</label>
+  <label><input type="radio" name="q1" value="4">   Eine Freundin möchte einmal einen Tag lang in einer Bäckerei arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Neffe liest gerne und möchte sein Hobby zu seinem Benuf machen</label>
+  <label><input type="radio" name="q1" value="6"> Ihre Mutter braucht jemanden, der im Haushalt hilft und manchmal kocht</label>
+  <label><input type="radio" name="q1" value="7">  Ihre Nachbarin sucht eine Stelle als Haushaltshilfe.</label>
+  <label><input type="radio" name="q1" value="8"> Ihre Tochter mag Cupcakes. Sie sucht nach einem Buch mit leckeren Rezepten.</label>
+  <label><input type="radio" name="q1" value="9">    Sie möchten für Ihren Sohn eine Geburtstagstorte bestellen. Ihr Sohn verträgt keine Lak</label>
+  <label><input type="radio" name="q1" value="10">   Sie möchten in Ihrem Haushalt weniger Plastik verwenden.</label>
+</div>
+
+<!-- Question 8 -->
+<!-- Text 7 -->
+<div class="question" data-correct="6">
+<h3>Text 7:Rebecca, 38. Ich bin auf der Suche nach Familien, die Unterstützung im Haushalt brauchen Sauberkeit, Genauigkeit, Pünktlichkeit und Zuverlässigkeit sind ebenso selbstverständlich wie Verschwiegenheit. Ich habe Erfahrung und viele zufriedene Kunden. Ich biete:
+Lufraumen, Mull wegbringen .Boden reinigen .S taub wischen .Fenster putzen
+Putzen von Bad & WC .Küche reinigen . Wäsche waschen und bügeln .Mahlzeiten zubereite
+.Kinderbetreuung
+2-3 Arbeitstage pro Woche möglich, Preis 15 / Stunde + Anfahrtskosten bei Entfernungen von mehr als 5 Km
+C'el.: 0 69/98 14 19 24 (bitte werktags 16:00-21:00 Uhr</p>
+
+   <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Bekannter sucht eine Haushaltshilfe, die manchmal im Garten hilft</label>
+  <label><input type="radio" name="q1" value="2">   Eine Bekannte möchte lernen, wie man Schaufenster gestaltet.</label>
+  <label><input type="radio" name="q1" value="3">   Eine Freundin möchte eine besondere Party für ihre siebenjährige Tochter organisierer</label>
+  <label><input type="radio" name="q1" value="4">   Eine Freundin möchte einmal einen Tag lang in einer Bäckerei arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Neffe liest gerne und möchte sein Hobby zu seinem Benuf machen</label>
+  <label><input type="radio" name="q1" value="6"> Ihre Mutter braucht jemanden, der im Haushalt hilft und manchmal kocht</label>
+  <label><input type="radio" name="q1" value="7">  Ihre Nachbarin sucht eine Stelle als Haushaltshilfe.</label>
+  <label><input type="radio" name="q1" value="8"> Ihre Tochter mag Cupcakes. Sie sucht nach einem Buch mit leckeren Rezepten.</label>
+  <label><input type="radio" name="q1" value="9">    Sie möchten für Ihren Sohn eine Geburtstagstorte bestellen. Ihr Sohn verträgt keine Lak</label>
+  <label><input type="radio" name="q1" value="10">   Sie möchten in Ihrem Haushalt weniger Plastik verwenden.</label>
+</div>
+
+<!-- Question 9 -->
+<div class="question" data-correct="0">
+<h3>Text 8:Das duale Berufsausbildungssystem in Deutschland kombiniert praktische und theoretische Lehrinhalte.
+In der dualen Berufsausbildung gibt es jedes Jahr rund 600.000 Ausbildungsplätze in mehr als 340 anerkannten Ausbildungsberufen.
+Im Wechsel mit der Anleitung in einem Betrieb wird in der Berufsschule unterrichtet.
+Während in den Praxisphasen die Lerninhalte mit erfahrenen Kollegen erarbeitet werden, stehen in der Berufsschule allgemeinbildende Fächer wie Deutsch, Englisch oder Mathematik im Vordergrund. In einem Sonderprogramm unterstützt die Bundesregierung auch Jugendliche aus dem europäischen Ausland, die eine Ausbildung in Deutschland machen möchten.</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Bekannter sucht eine Haushaltshilfe, die manchmal im Garten hilft</label>
+  <label><input type="radio" name="q1" value="2">   Eine Bekannte möchte lernen, wie man Schaufenster gestaltet.</label>
+  <label><input type="radio" name="q1" value="3">   Eine Freundin möchte eine besondere Party für ihre siebenjährige Tochter organisierer</label>
+  <label><input type="radio" name="q1" value="4">   Eine Freundin möchte einmal einen Tag lang in einer Bäckerei arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Neffe liest gerne und möchte sein Hobby zu seinem Benuf machen</label>
+  <label><input type="radio" name="q1" value="6"> Ihre Mutter braucht jemanden, der im Haushalt hilft und manchmal kocht</label>
+  <label><input type="radio" name="q1" value="7">  Ihre Nachbarin sucht eine Stelle als Haushaltshilfe.</label>
+  <label><input type="radio" name="q1" value="8"> Ihre Tochter mag Cupcakes. Sie sucht nach einem Buch mit leckeren Rezepten.</label>
+  <label><input type="radio" name="q1" value="9">    Sie möchten für Ihren Sohn eine Geburtstagstorte bestellen. Ihr Sohn verträgt keine Lak</label>
+  <label><input type="radio" name="q1" value="10">   Sie möchten in Ihrem Haushalt weniger Plastik verwenden.</label>
+<!-- Question 9 -->
+<div class="question" data-correct="3">
+<h3>Text 9:TORTEN UND MEHR....
+Wir backen nicht nur Torten, sondern bieten auch Kurse rund ums Thema Backen an.
+Ganz aktuell: Cupcakes. Sie erlernen die Basis-Rezepte für Cupcakes und Auflagen. Ein besonderer Schwerpunkt liegt auf den Techniken zum V erzieren mit Spritzbeutel und Tüller Dieser Kurs eignet sich besonders gut für kleine Naschkätzchen: In Gruppen von 5 bi. max. 10 Personen lernen die Kinder (6-10 Jahre) Cupcakes backen und dekorieren. Ideal für Geburtstagsfeiern oder ähnliche Anlässe. Jedes Kind verziert ca. 5 Cupcakes und darf seine Kunstwerke mit nach Hause nehmen.
+Buchen</p>
+
+ <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Bekannter sucht eine Haushaltshilfe, die manchmal im Garten hilft</label>
+  <label><input type="radio" name="q1" value="2">   Eine Bekannte möchte lernen, wie man Schaufenster gestaltet.</label>
+  <label><input type="radio" name="q1" value="3">   Eine Freundin möchte eine besondere Party für ihre siebenjährige Tochter organisierer</label>
+  <label><input type="radio" name="q1" value="4">   Eine Freundin möchte einmal einen Tag lang in einer Bäckerei arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Neffe liest gerne und möchte sein Hobby zu seinem Benuf machen</label>
+  <label><input type="radio" name="q1" value="6"> Ihre Mutter braucht jemanden, der im Haushalt hilft und manchmal kocht</label>
+  <label><input type="radio" name="q1" value="7">  Ihre Nachbarin sucht eine Stelle als Haushaltshilfe.</label>
+  <label><input type="radio" name="q1" value="8"> Ihre Tochter mag Cupcakes. Sie sucht nach einem Buch mit leckeren Rezepten.</label>
+  <label><input type="radio" name="q1" value="9">    Sie möchten für Ihren Sohn eine Geburtstagstorte bestellen. Ihr Sohn verträgt keine Lak</label>
+  <label><input type="radio" name="q1" value="10">   Sie möchten in Ihrem Haushalt weniger Plastik verwenden.</label>
+</div>
+
+<!-- Question 9 -->
+<div class="question" data-correct="9">
+<h3>Text 10:LIZZIS BACKSTUBE
+Nach abgeschlossener Patisserieausbildung habe ich mir meinen Herzenswunsch erfullt und meine eigene Konditorei eingerichtet. Nun entstehen in Lizzis Backstube auf Bestellung kleine und große Köstlichkeiten: von Pralinen und Konfekt über Törtchen und Cupcakes bis hin zu mehrstöckigen Hochzeitstorten. In meine Teige und Dekorationen Kommen nur Freilandeier und frische Zutaten Qualitat ist oberstes Gebot Besondere W unsche wie gluten- oder laktosefreie Teige und Cremes sind kein Problem. Ich biete auch Torten ganz ohne tierische Produkte an. Fraugen Sie einfach nach!
+office@ lizzisbackstube.com 0 69/97 13 18 23 (M1-Sa 10:00 bis 13:00 Uhr)</p>
+
+ <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Bekannter sucht eine Haushaltshilfe, die manchmal im Garten hilft</label>
+  <label><input type="radio" name="q1" value="2">   Eine Bekannte möchte lernen, wie man Schaufenster gestaltet.</label>
+  <label><input type="radio" name="q1" value="3">   Eine Freundin möchte eine besondere Party für ihre siebenjährige Tochter organisierer</label>
+  <label><input type="radio" name="q1" value="4">   Eine Freundin möchte einmal einen Tag lang in einer Bäckerei arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Neffe liest gerne und möchte sein Hobby zu seinem Benuf machen</label>
+  <label><input type="radio" name="q1" value="6"> Ihre Mutter braucht jemanden, der im Haushalt hilft und manchmal kocht</label>
+  <label><input type="radio" name="q1" value="7">  Ihre Nachbarin sucht eine Stelle als Haushaltshilfe.</label>
+  <label><input type="radio" name="q1" value="8"> Ihre Tochter mag Cupcakes. Sie sucht nach einem Buch mit leckeren Rezepten.</label>
+  <label><input type="radio" name="q1" value="9">    Sie möchten für Ihren Sohn eine Geburtstagstorte bestellen. Ihr Sohn verträgt keine Lak</label>
+  <label><input type="radio" name="q1" value="10">   Sie möchten in Ihrem Haushalt weniger Plastik verwenden.</label>
+</div>
+
+
+<!-- Question 10 -->
+<div class="question" data-correct="5">
+<h3>Text 11:Während der dreijährigen Ausbildung zur Buchhändlerin bzw. Zum Buchhändler lernst du, unsere Sortimente ansprechend im Schaufenster und im Verkaufsraum zu präsentieren. Wir vermitteln dir buchhändlerisches Fachwissen sowie Verkaufstechniken und Kenntnisse im Bereich Personal- und Rechnungswesen. Zu deinen Aufgaben gehören unter anderem die Recherche in Datenbanken sowie die Organisation von Events und Autorenlesungen. Neben buchhändlerischem Fachwissen vermitteln wir verschiedene V erkaufstechniken sowie betriebswirtschaftliche Kenntnisse im Bereich Personal-unc lechnungswesen. Bei uns bekommst du eine spannende und umfangreiche Ausbildung in einem guter Irbeitsklima. W enn Bücher deine Welt sind, dann bist du hier richtig Jetzt online bewerben</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Bekannter sucht eine Haushaltshilfe, die manchmal im Garten hilft</label>
+  <label><input type="radio" name="q1" value="2">   Eine Bekannte möchte lernen, wie man Schaufenster gestaltet.</label>
+  <label><input type="radio" name="q1" value="3">   Eine Freundin möchte eine besondere Party für ihre siebenjährige Tochter organisierer</label>
+  <label><input type="radio" name="q1" value="4">   Eine Freundin möchte einmal einen Tag lang in einer Bäckerei arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Neffe liest gerne und möchte sein Hobby zu seinem Benuf machen</label>
+  <label><input type="radio" name="q1" value="6"> Ihre Mutter braucht jemanden, der im Haushalt hilft und manchmal kocht</label>
+  <label><input type="radio" name="q1" value="7">  Ihre Nachbarin sucht eine Stelle als Haushaltshilfe.</label>
+  <label><input type="radio" name="q1" value="8"> Ihre Tochter mag Cupcakes. Sie sucht nach einem Buch mit leckeren Rezepten.</label>
+  <label><input type="radio" name="q1" value="9">    Sie möchten für Ihren Sohn eine Geburtstagstorte bestellen. Ihr Sohn verträgt keine Lak</label>
+  <label><input type="radio" name="q1" value="10">   Sie möchten in Ihrem Haushalt weniger Plastik verwenden.</label>
+</div>
+
+<!-- Question 12 -->
+<div class="question" data-correct="0">
+<h3>Text 12: Die Hausratversicherung bietet Ihnen Schutz vor dem Verlust oder einer Beschädigung Ihres Eigentums Beispiel nach einem Einbruch oder einem Wasserschaden. Sie deckt Schäden an allen beweglicher Gegenständen in den eigenen vier Wänden ab, z. B. an Möbeln, Teppichen oder Elektrogeräten Darübe hinaus können Sie auch für sich und Ihre Familie eine Haftpflichtversicherung bei uns abschließen Haftpflichtschutz bedeutet, dass die Versicherung für Schäden aufkommt, die Sie oder Ihre Familienmitglieder anderen Personen zugefügt haben, zum Beispiel, wenn Ihr Kind auf der Straße mit dem Fahrrad ein parkende Luto beschädigt hat. >>> weiterleser</p>
+
+   <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1">  Ein Bekannter sucht eine Haushaltshilfe, die manchmal im Garten hilft</label>
+  <label><input type="radio" name="q1" value="2">   Eine Bekannte möchte lernen, wie man Schaufenster gestaltet.</label>
+  <label><input type="radio" name="q1" value="3">   Eine Freundin möchte eine besondere Party für ihre siebenjährige Tochter organisierer</label>
+  <label><input type="radio" name="q1" value="4">   Eine Freundin möchte einmal einen Tag lang in einer Bäckerei arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihr Neffe liest gerne und möchte sein Hobby zu seinem Benuf machen</label>
+  <label><input type="radio" name="q1" value="6"> Ihre Mutter braucht jemanden, der im Haushalt hilft und manchmal kocht</label>
+  <label><input type="radio" name="q1" value="7">  Ihre Nachbarin sucht eine Stelle als Haushaltshilfe.</label>
+  <label><input type="radio" name="q1" value="8"> Ihre Tochter mag Cupcakes. Sie sucht nach einem Buch mit leckeren Rezepten.</label>
+  <label><input type="radio" name="q1" value="9">    Sie möchten für Ihren Sohn eine Geburtstagstorte bestellen. Ihr Sohn verträgt keine Lak</label>
+  <label><input type="radio" name="q1" value="10">   Sie möchten in Ihrem Haushalt weniger Plastik verwenden.</label>
+</div>
+
+<!-- باقي الصفحة كاملة -->
+
+<button id="checkAnswers">Ergebnisse anzeigen</button>
+
+<script>
+document.getElementById("checkAnswers").addEventListener("click", function() {
+  const questions = document.querySelectorAll(".question");
+
+  questions.forEach(q => {
+    const correctValue = q.dataset.correct;
+    const inputs = q.querySelectorAll("input[type='radio']");
+
+    inputs.forEach(input => {
+      const label = input.parentElement;
+      label.style.backgroundColor = ""; // نحيد أي لون قديم
+
+      // ✅ إذا الجواب هو الصحيح، نوليه أخضر (سواء اختار المستخدم أو لا)
+      if (input.value === correctValue) {
+        label.style.backgroundColor = "lightgreen";
+      }
+
+      // ❌ إذا المستخدم اختار جواب خاطئ، نوليه أحمر
+      if (input.checked && input.value !== correctValue) {
+        label.style.backgroundColor = "lightcoral";
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
+
+</body>
+</html>
+
+<div id="quiz-area-3"></div>
+</div>
+<body>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Teil 3</title>
+<style>
+body { font-family: Arial, sans-serif; line-height: 1.6; padding: 20px; background-color: #f5f5f5; }
+h1 { text-align: center; margin-bottom: 20px; }
+.question { background-color: #ffe0b2; padding: 15px; margin-bottom: 15px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.question p { margin-bottom: 10px; }
+.question label { display: block; margin-bottom: 5px; cursor: pointer; background-color: #fff; padding: 5px; border-radius: 3px; }
+.question label.selected { background-color: #ddd; }
+.question label.correct { background-color: #c8e6c9; }
+.question label.incorrect { background-color: #ffcdd2; }
+button { padding: 10px 20px; font-size: 16px; cursor: pointer; border: none; border-radius: 5px; background-color: #2196F3; color: #fff; }
+button:hover { background-color: #1976D2; }
+#result-container { margin-top: 20px; padding: 15px; background-color: #fff; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: none; }
+</style>
+</head>
+<body>
+
+<h1> Teil 3</h1>
+
+<div id="quiz-area">
+
+<!-- Question 1 -->
+<div class="question" data-correct="9">
+  <h3>Text 1:Infos zur Auslandsüberweisung
+Bitte verwenden Sie die Funktion Auslandsüberweisung für Zahlungen in Länder, die nicht zum SEPA-Zahlungs- raum gehören. Zum SEPA-Zahlungsraum gehören die Mit- gliedsstaaten der Europäischen Union sowie die Länder Island, Norwegen, Liechtenstein, die Schweiz und Monaco. In diesem Raum gilt die Inlandsüberweisung. Bürgerinnen und Bürger können damit günstiger überweisen.
+Für alle anderen Länder gilt die Auslandsüberweisung. Bitte beachten Sie, dass bei Auslandsüberweisungen in der Regel Spesen zu zahlen sind. Für nähere Auskünfte über deren Höhe wenden Sie sich bitte direkt an die Kundenbetreuung. Kontakt</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Sie suchen ein Au-pair-Mädchen, das im Haushalt helfen und mit Ihren Kindern Englisch sprechen soll.</label>
+  <label><input type="radio" name="q1" value="2">  Ihre 14-jährige Nichte möchte sich über einen Auslandsaufenthalt informieren.</label>
+  <label><input type="radio" name="q1" value="3">   Ihr Sohn möchte als Koch im Ausland arbeiten. Er sucht nach einer passenden Stelle.</label>
+  <label><input type="radio" name="q1" value="4">  Eine französische Bekannte ist Übersetzerin und möchte gelegentlich arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihre kinderlose Nachbarsfamilie möchte für einige Zeit einen jungen Menschen aufnehmen.</label>
+  <label><input type="radio" name="q1" value="6"> Sie sollen die neue Webseite Ihrer Firma ins Englische übersetzen lassen</label>
+  <label><input type="radio" name="q1" value="7">   Sie kochen gerne und suchen nach Rezepten aus anderen Ländern.</label>
+  <label><input type="radio" name="q1" value="8"> Im Herbst beginnt Ihre Tochter ein Studium. Sie möchte ein Bankkonto eröffnen.</label>
+  <label><input type="radio" name="q1" value="9">    Sie wollen Geld nach Kanada überweisen. Sie möchten wissen, wie viel Sie für die Überweisung bezahlen müssen.</label>
+  <label><input type="radio" name="q1" value="10">  Ein Freund aus Salzburg will sich in Frankreich bewerben. Er möchte seine
+Zeugnisse übersetzen lassen.</label>
+</div>
+
+<!-- Question 2 -->
+<div class="question" data-correct="10">
+<h3>Text 2:Französische Muttersprachler
+bieten Übersetzungen Deutsch-Franzbsisch und Englisch-Französisch von Schulzeugnissen, Lebensläufen, Bewerbungen (Anschreiben & Motivationsschrei-ben), Arbeitszeugnissen usw.
+Arbeitsverträgen
+Versicherungsverträgen
+• Auf Wunsch erstellen wir Ihre Jobanzei- gen für den französischsprachigen Raum, angepasst an die jeweils landesübliche Anzeigengestaltung.
+Einwandfreie Oualität; schnell, garantiert termingerecht und zu einem fairen Preis.
+Kostenvoranschläge innerhalb von zwei Tagen. Standort Wien, Lieferungen innerhalb der EU. Nutzen Sie zur Kontaktaufnahme bitte das Online-Formular am Ende dieser Seite.</p>
+
+<label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Sie suchen ein Au-pair-Mädchen, das im Haushalt helfen und mit Ihren Kindern Englisch sprechen soll.</label>
+  <label><input type="radio" name="q1" value="2">  Ihre 14-jährige Nichte möchte sich über einen Auslandsaufenthalt informieren.</label>
+  <label><input type="radio" name="q1" value="3">   Ihr Sohn möchte als Koch im Ausland arbeiten. Er sucht nach einer passenden Stelle.</label>
+  <label><input type="radio" name="q1" value="4">  Eine französische Bekannte ist Übersetzerin und möchte gelegentlich arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihre kinderlose Nachbarsfamilie möchte für einige Zeit einen jungen Menschen aufnehmen.</label>
+  <label><input type="radio" name="q1" value="6"> Sie sollen die neue Webseite Ihrer Firma ins Englische übersetzen lassen</label>
+  <label><input type="radio" name="q1" value="7">   Sie kochen gerne und suchen nach Rezepten aus anderen Ländern.</label>
+  <label><input type="radio" name="q1" value="8"> Im Herbst beginnt Ihre Tochter ein Studium. Sie möchte ein Bankkonto eröffnen.</label>
+  <label><input type="radio" name="q1" value="9">    Sie wollen Geld nach Kanada überweisen. Sie möchten wissen, wie viel Sie für die Überweisung bezahlen müssen.</label>
+  <label><input type="radio" name="q1" value="10">  Ein Freund aus Salzburg will sich in Frankreich bewerben. Er möchte seine
+Zeugnisse übersetzen lassen.</label>
+</div>
+<!-- Question 3 -->
+<div class="question" data-correct="2">
+<h3>Text 3:Als Austauschschüler/in verbringst du einige Monate oder ein ganzes Jahr im Ausland. Du kannst ein Land in Europa wählen, aber auch Länder auf einem anderen Kontinent, wie zum Beispiel Amerika oder Australien. In dem Land deiner Wahl wohnst du bei einer Gastfamilie. Du besuchst die re- guläre Schule, gemeinsam mit Schülerinnen und Schülern aus deinem Gastland. So lernst du die Lebensweise und die Traditionen anderer Menschen kennen. Natürlich lernst du auch die Sprache deines Gastlandes. Wir bieten Informationsveranstaltungen in allen Bundeslän- dern an. Dort beantworten wir alle deine Fragen. Schau doch einfach bei uns vorbei! Wir freuen uns auf dich.</label>
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Sie suchen ein Au-pair-Mädchen, das im Haushalt helfen und mit Ihren Kindern Englisch sprechen soll.</label>
+  <label><input type="radio" name="q1" value="2">  Ihre 14-jährige Nichte möchte sich über einen Auslandsaufenthalt informieren.</label>
+  <label><input type="radio" name="q1" value="3">   Ihr Sohn möchte als Koch im Ausland arbeiten. Er sucht nach einer passenden Stelle.</label>
+  <label><input type="radio" name="q1" value="4">  Eine französische Bekannte ist Übersetzerin und möchte gelegentlich arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihre kinderlose Nachbarsfamilie möchte für einige Zeit einen jungen Menschen aufnehmen.</label>
+  <label><input type="radio" name="q1" value="6"> Sie sollen die neue Webseite Ihrer Firma ins Englische übersetzen lassen</label>
+  <label><input type="radio" name="q1" value="7">   Sie kochen gerne und suchen nach Rezepten aus anderen Ländern.</label>
+  <label><input type="radio" name="q1" value="8"> Im Herbst beginnt Ihre Tochter ein Studium. Sie möchte ein Bankkonto eröffnen.</label>
+  <label><input type="radio" name="q1" value="9">    Sie wollen Geld nach Kanada überweisen. Sie möchten wissen, wie viel Sie für die Überweisung bezahlen müssen.</label>
+  <label><input type="radio" name="q1" value="10">  Ein Freund aus Salzburg will sich in Frankreich bewerben. Er möchte seine
+Zeugnisse übersetzen lassen.</label>
+</div>
+<!-- Question 4 -->
+<div class="question" data-correct="6">
+<h3>Text 4:Als gebürtige Engiänderin, mit einem Studienabachluss in Englisch, lebe ich seit vielen Jahren in Osterreich Ich biete Übersetzungen vom Deutschen ins Englische an: Lebensläufe, Ausbildungsunterlagen. Präsentationen, Websites, Produktbeschreibungen, Firmenflyer usw. Ich habe 20 Jahre Erfahrung mit Übersetzungen. Zu meinen zufriedenen Kunden zählen namhafte Unternehmen aus dem in-und Ausland Auf Wunsch schicke ich Ihnen gerne eine Liste mt Referenzen zu. Wenn es einmal besonders schnell gehen muss, übernehme ich Expressarbeiten auch an Wochenenden Effizient und zu einem angemessenen Preis. susan@language.at www.sunanlanguage.at</p>
+ <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Sie suchen ein Au-pair-Mädchen, das im Haushalt helfen und mit Ihren Kindern Englisch sprechen soll.</label>
+  <label><input type="radio" name="q1" value="2">  Ihre 14-jährige Nichte möchte sich über einen Auslandsaufenthalt informieren.</label>
+  <label><input type="radio" name="q1" value="3">   Ihr Sohn möchte als Koch im Ausland arbeiten. Er sucht nach einer passenden Stelle.</label>
+  <label><input type="radio" name="q1" value="4">  Eine französische Bekannte ist Übersetzerin und möchte gelegentlich arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihre kinderlose Nachbarsfamilie möchte für einige Zeit einen jungen Menschen aufnehmen.</label>
+  <label><input type="radio" name="q1" value="6"> Sie sollen die neue Webseite Ihrer Firma ins Englische übersetzen lassen</label>
+  <label><input type="radio" name="q1" value="7">   Sie kochen gerne und suchen nach Rezepten aus anderen Ländern.</label>
+  <label><input type="radio" name="q1" value="8"> Im Herbst beginnt Ihre Tochter ein Studium. Sie möchte ein Bankkonto eröffnen.</label>
+  <label><input type="radio" name="q1" value="9">    Sie wollen Geld nach Kanada überweisen. Sie möchten wissen, wie viel Sie für die Überweisung bezahlen müssen.</label>
+  <label><input type="radio" name="q1" value="10">  Ein Freund aus Salzburg will sich in Frankreich bewerben. Er möchte seine
+Zeugnisse übersetzen lassen.</label>
+</div>
+
+<!-- Question 5 -->
+<div class="question" data-correct="8">
+<h3>Text 5:Mit einem Konto bei der RUFA profitieren Sie von attraktiven Angeboten und von persönlicher Beratung. Wir haben das passende Konto für Sie - vom Girokonto bis zum Gratiskonto für Jugendliche. Jetzt aktuell: GRATIS Studentenkonto Ihnen steht ein persönlicher Berater zur Seite, wenn Sie Auskunft oder Hilfe brauchen.
+Zusätzlich bietet Ihnen das Konto einige Vorteile, z. B. eine gratis Unfallversicherung bis 24 Jahre. Mit Ihrer RUFA-Clubkarte bekommen Sie außerdem Emäßigungen in ausgewählten Shops und bei bestimmten Veranstaltungen.</p>
+<label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Sie suchen ein Au-pair-Mädchen, das im Haushalt helfen und mit Ihren Kindern Englisch sprechen soll.</label>
+  <label><input type="radio" name="q1" value="2">  Ihre 14-jährige Nichte möchte sich über einen Auslandsaufenthalt informieren.</label>
+  <label><input type="radio" name="q1" value="3">   Ihr Sohn möchte als Koch im Ausland arbeiten. Er sucht nach einer passenden Stelle.</label>
+  <label><input type="radio" name="q1" value="4">  Eine französische Bekannte ist Übersetzerin und möchte gelegentlich arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihre kinderlose Nachbarsfamilie möchte für einige Zeit einen jungen Menschen aufnehmen.</label>
+  <label><input type="radio" name="q1" value="6"> Sie sollen die neue Webseite Ihrer Firma ins Englische übersetzen lassen</label>
+  <label><input type="radio" name="q1" value="7">   Sie kochen gerne und suchen nach Rezepten aus anderen Ländern.</label>
+  <label><input type="radio" name="q1" value="8"> Im Herbst beginnt Ihre Tochter ein Studium. Sie möchte ein Bankkonto eröffnen.</label>
+  <label><input type="radio" name="q1" value="9">    Sie wollen Geld nach Kanada überweisen. Sie möchten wissen, wie viel Sie für die Überweisung bezahlen müssen.</label>
+  <label><input type="radio" name="q1" value="10">  Ein Freund aus Salzburg will sich in Frankreich bewerben. Er möchte seine
+Zeugnisse übersetzen lassen.</label>
+</div>
+
+<!-- Question 7 -->
+<div class="question" data-correct="5">
+<h3>Text 6 Wir laden Sie daru ein, internationale Schülerinnen und Schüler bei Ihnen zu Hause aufzunehmen. Dabei bieten Se einem jungen Menschen mehr als nur einen Platz zum Schlafen und etwas zu essen. Sie helfen ihm, sich in einer fremden Umgebung zurechtzufinden, andere Sitten und Gebräuche and eine fremde Sprache kennenzulernen. Eine Gastschülerin oder einen Gastschiler aufzunehmen ist eine wunderbare Möglichkeit, selbst eine andere Kultur kennenzulernen und gleichzeitig die eigene Kultur zu teilen. Im Altag können Sie gemeinsam kulturelle Unterschiede entdecken und schätzen lernen. Egal ob Sie selbst Kinder haben, allein oder in einem klassischen Farmilienhaushalt leben: Wir freuen uns auf Ihre Bewerbung</p>
+
+ <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Sie suchen ein Au-pair-Mädchen, das im Haushalt helfen und mit Ihren Kindern Englisch sprechen soll.</label>
+  <label><input type="radio" name="q1" value="2">  Ihre 14-jährige Nichte möchte sich über einen Auslandsaufenthalt informieren.</label>
+  <label><input type="radio" name="q1" value="3">   Ihr Sohn möchte als Koch im Ausland arbeiten. Er sucht nach einer passenden Stelle.</label>
+  <label><input type="radio" name="q1" value="4">  Eine französische Bekannte ist Übersetzerin und möchte gelegentlich arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihre kinderlose Nachbarsfamilie möchte für einige Zeit einen jungen Menschen aufnehmen.</label>
+  <label><input type="radio" name="q1" value="6"> Sie sollen die neue Webseite Ihrer Firma ins Englische übersetzen lassen</label>
+  <label><input type="radio" name="q1" value="7">   Sie kochen gerne und suchen nach Rezepten aus anderen Ländern.</label>
+  <label><input type="radio" name="q1" value="8"> Im Herbst beginnt Ihre Tochter ein Studium. Sie möchte ein Bankkonto eröffnen.</label>
+  <label><input type="radio" name="q1" value="9">    Sie wollen Geld nach Kanada überweisen. Sie möchten wissen, wie viel Sie für die Überweisung bezahlen müssen.</label>
+  <label><input type="radio" name="q1" value="10">  Ein Freund aus Salzburg will sich in Frankreich bewerben. Er möchte seine
+Zeugnisse übersetzen lassen.</label>
+</div>
+
+<!-- Question 8 -->
+<!-- Text 7 -->
+<div class="question" data-correct="4">
+<h3>Text 7:Französisch ist Ihre Muttersprache?
+Wir suchen eine freie Mitarbeiterin oder einen Mitarbeiter für Ubersetzungen vom
+Deutschen ins Franosische Sie arbeiten fallweise und von zu Hause aus (keine feste Anstellung). Ihr Aufgabenbereich: Übersetzung von einfachen, kurzen Texten (Anfragen, Beantwortung von Anfragen, Reaktion auf Beschwerden usw.) Wenn notig führen Sie auch kurze Telelonate mit französischen Kundinnen oder Kunden.
+Sie werden von uns eingearbeitet. Sie lernen unsere Produkte und das Fachvokabular anhand zweisprachiger Unterlagen kennen. Bei Fragen stehen Ihnen unsere Mitarbeiter gerne zur Verfügung Interessiert? Wir freuen uns auf Ihre
+Online-Bewerbungr</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Sie suchen ein Au-pair-Mädchen, das im Haushalt helfen und mit Ihren Kindern Englisch sprechen soll.</label>
+  <label><input type="radio" name="q1" value="2">  Ihre 14-jährige Nichte möchte sich über einen Auslandsaufenthalt informieren.</label>
+  <label><input type="radio" name="q1" value="3">   Ihr Sohn möchte als Koch im Ausland arbeiten. Er sucht nach einer passenden Stelle.</label>
+  <label><input type="radio" name="q1" value="4">  Eine französische Bekannte ist Übersetzerin und möchte gelegentlich arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihre kinderlose Nachbarsfamilie möchte für einige Zeit einen jungen Menschen aufnehmen.</label>
+  <label><input type="radio" name="q1" value="6"> Sie sollen die neue Webseite Ihrer Firma ins Englische übersetzen lassen</label>
+  <label><input type="radio" name="q1" value="7">   Sie kochen gerne und suchen nach Rezepten aus anderen Ländern.</label>
+  <label><input type="radio" name="q1" value="8"> Im Herbst beginnt Ihre Tochter ein Studium. Sie möchte ein Bankkonto eröffnen.</label>
+  <label><input type="radio" name="q1" value="9">    Sie wollen Geld nach Kanada überweisen. Sie möchten wissen, wie viel Sie für die Überweisung bezahlen müssen.</label>
+  <label><input type="radio" name="q1" value="10">  Ein Freund aus Salzburg will sich in Frankreich bewerben. Er möchte seine
+Zeugnisse übersetzen lassen.</label>
+</div>
+
+<!-- Question 9 -->
+<div class="question" data-correct="7">
+<h3>Text 8:Ein Tag im Zeichen der guten Nachbarschaft
+In Rahmen des europäischen Nachbarschaftstages wurde auch heuer wieder in unserem Bezirk zu gemeinsamem Kochen und Genießen eingeladen. Solche Veranstaltungen dienen dazu, andere Menschen und Kulturen besser kennenzulernen. Wie auch in den vergangenen Jahren wurde das Fest wieder sehr gut aufgenommen. Die Veranstalter erhielten begeisterte Malls. Da viele Leute die zahlreichen Spezialitäten aus aller Welt nachkochen mochten, finden Sie hier unser Online.</p>
+
+ <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Sie suchen ein Au-pair-Mädchen, das im Haushalt helfen und mit Ihren Kindern Englisch sprechen soll.</label>
+  <label><input type="radio" name="q1" value="2">  Ihre 14-jährige Nichte möchte sich über einen Auslandsaufenthalt informieren.</label>
+  <label><input type="radio" name="q1" value="3">   Ihr Sohn möchte als Koch im Ausland arbeiten. Er sucht nach einer passenden Stelle.</label>
+  <label><input type="radio" name="q1" value="4">  Eine französische Bekannte ist Übersetzerin und möchte gelegentlich arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihre kinderlose Nachbarsfamilie möchte für einige Zeit einen jungen Menschen aufnehmen.</label>
+  <label><input type="radio" name="q1" value="6"> Sie sollen die neue Webseite Ihrer Firma ins Englische übersetzen lassen</label>
+  <label><input type="radio" name="q1" value="7">   Sie kochen gerne und suchen nach Rezepten aus anderen Ländern.</label>
+  <label><input type="radio" name="q1" value="8"> Im Herbst beginnt Ihre Tochter ein Studium. Sie möchte ein Bankkonto eröffnen.</label>
+  <label><input type="radio" name="q1" value="9">    Sie wollen Geld nach Kanada überweisen. Sie möchten wissen, wie viel Sie für die Überweisung bezahlen müssen.</label>
+  <label><input type="radio" name="q1" value="10">  Ein Freund aus Salzburg will sich in Frankreich bewerben. Er möchte seine
+Zeugnisse übersetzen lassen.</label>
+<!-- Question 9 -->
+<div class="question" data-correct="0">
+<h3>Text 9:Konto-Neuhelten
+Mit der neuen Baza-App ertedigen Sie Ihre Barkgeschäfte, wann und wo Sie wollen.
+Für die schnelle Überweisung unterwegs, mit ein paar Käcks: Geben Sie einfach den Namen Ihres BaZa-Kontaktes an, alles andere erledigt die App für Sie. Oder per Smartphone-Kamera: Sie fotografieren einen Zahlschein, und die App erfasst die Daten automatisch. Mit der App können Sie auch direkt mit Ihrer Kundenbetreuerin oder Ihrem Kundenbetreuer Kontakt aufnehmen - eine Nachricht schicken, einen Termin vereinbaren oder um einen Rückruf bitten. Für alle, die schon ein BaZa-Konto haben: jetzt die neue App herunterladen Zum download</p>
+
+<label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Sie suchen ein Au-pair-Mädchen, das im Haushalt helfen und mit Ihren Kindern Englisch sprechen soll.</label>
+  <label><input type="radio" name="q1" value="2">  Ihre 14-jährige Nichte möchte sich über einen Auslandsaufenthalt informieren.</label>
+  <label><input type="radio" name="q1" value="3">   Ihr Sohn möchte als Koch im Ausland arbeiten. Er sucht nach einer passenden Stelle.</label>
+  <label><input type="radio" name="q1" value="4">  Eine französische Bekannte ist Übersetzerin und möchte gelegentlich arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihre kinderlose Nachbarsfamilie möchte für einige Zeit einen jungen Menschen aufnehmen.</label>
+  <label><input type="radio" name="q1" value="6"> Sie sollen die neue Webseite Ihrer Firma ins Englische übersetzen lassen</label>
+  <label><input type="radio" name="q1" value="7">   Sie kochen gerne und suchen nach Rezepten aus anderen Ländern.</label>
+  <label><input type="radio" name="q1" value="8"> Im Herbst beginnt Ihre Tochter ein Studium. Sie möchte ein Bankkonto eröffnen.</label>
+  <label><input type="radio" name="q1" value="9">    Sie wollen Geld nach Kanada überweisen. Sie möchten wissen, wie viel Sie für die Überweisung bezahlen müssen.</label>
+  <label><input type="radio" name="q1" value="10">  Ein Freund aus Salzburg will sich in Frankreich bewerben. Er möchte seine
+Zeugnisse übersetzen lassen.</label>
+</div>
+
+<!-- Question 9 -->
+<div class="question" data-correct="0">
+<h3>Text 10:Seit einigen Jahren bietet die Volkshochschule Laiendolmetscherinnen und Laiendolmetscher an, die fremdsprachigen Eltern den Kontakt mit der Schule erleichtern sollen. Das Angebot soll dazu beitragen, die Beziehungen zwischen Eltern, Lehrerinnen und Lehrern sowie der Schulleitung zu verbessen. Das Ziel ist ein besseres Miteinander und mehr Verständnis füreinander. Die Laiendolmetscher werden von der VHS auf ihre Aufgabe vorbereitet Momentan bietet die VHS Laiendolmetscher in den Sprachen Albanisch, Bosnisch, Kroatisch, Serbisch, Slowakisch Rumanisch, Turkisch, Spanisch und italienisch an. In Zukunft soll das Angebot um weitere Sprachen erweitert werden</p>
+
+ <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Sie suchen ein Au-pair-Mädchen, das im Haushalt helfen und mit Ihren Kindern Englisch sprechen soll.</label>
+  <label><input type="radio" name="q1" value="2">  Ihre 14-jährige Nichte möchte sich über einen Auslandsaufenthalt informieren.</label>
+  <label><input type="radio" name="q1" value="3">   Ihr Sohn möchte als Koch im Ausland arbeiten. Er sucht nach einer passenden Stelle.</label>
+  <label><input type="radio" name="q1" value="4">  Eine französische Bekannte ist Übersetzerin und möchte gelegentlich arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihre kinderlose Nachbarsfamilie möchte für einige Zeit einen jungen Menschen aufnehmen.</label>
+  <label><input type="radio" name="q1" value="6"> Sie sollen die neue Webseite Ihrer Firma ins Englische übersetzen lassen</label>
+  <label><input type="radio" name="q1" value="7">   Sie kochen gerne und suchen nach Rezepten aus anderen Ländern.</label>
+  <label><input type="radio" name="q1" value="8"> Im Herbst beginnt Ihre Tochter ein Studium. Sie möchte ein Bankkonto eröffnen.</label>
+  <label><input type="radio" name="q1" value="9">    Sie wollen Geld nach Kanada überweisen. Sie möchten wissen, wie viel Sie für die Überweisung bezahlen müssen.</label>
+  <label><input type="radio" name="q1" value="10">  Ein Freund aus Salzburg will sich in Frankreich bewerben. Er möchte seine
+Zeugnisse übersetzen lassen.</label>
+</div>
+
+
+<!-- Question 10 -->
+<div class="question" data-correct="0">
+<h3>Text 11:Speziälitaten aus der Küche Vele klassische Gerichte, die in Ostereich auf den Tisch kommen, stammen aus den ehemaligen Kronländern der :das Schnitzel aus Italien, die Palatschinken aus Ungarn, Golatschen und Knödel aus dem heutigen Thechien. Dazu kommen zahlreiche regionale Spezialitäten wie Kasnudeln aus Kärnten, Steirisches Wurzelfleisch oder Salzburger Nockerl. Dies und vieles mehr können Sie bei einem unserer Kochkurse kennenlernen. Besonders wilkommen sind Menschen, die aus anderen Ländern zu uns gekommen sind. Die Liste der Veranstaltungen finden Sie weiter unten.</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Sie suchen ein Au-pair-Mädchen, das im Haushalt helfen und mit Ihren Kindern Englisch sprechen soll.</label>
+  <label><input type="radio" name="q1" value="2">  Ihre 14-jährige Nichte möchte sich über einen Auslandsaufenthalt informieren.</label>
+  <label><input type="radio" name="q1" value="3">   Ihr Sohn möchte als Koch im Ausland arbeiten. Er sucht nach einer passenden Stelle.</label>
+  <label><input type="radio" name="q1" value="4">  Eine französische Bekannte ist Übersetzerin und möchte gelegentlich arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihre kinderlose Nachbarsfamilie möchte für einige Zeit einen jungen Menschen aufnehmen.</label>
+  <label><input type="radio" name="q1" value="6"> Sie sollen die neue Webseite Ihrer Firma ins Englische übersetzen lassen</label>
+  <label><input type="radio" name="q1" value="7">   Sie kochen gerne und suchen nach Rezepten aus anderen Ländern.</label>
+  <label><input type="radio" name="q1" value="8"> Im Herbst beginnt Ihre Tochter ein Studium. Sie möchte ein Bankkonto eröffnen.</label>
+  <label><input type="radio" name="q1" value="9">    Sie wollen Geld nach Kanada überweisen. Sie möchten wissen, wie viel Sie für die Überweisung bezahlen müssen.</label>
+  <label><input type="radio" name="q1" value="10">  Ein Freund aus Salzburg will sich in Frankreich bewerben. Er möchte seine
+Zeugnisse übersetzen lassen.</label>
+</div>
+
+<!-- Question 12 -->
+<div class="question" data-correct="0">
+<h3>Text 12: Am Weltspartag zur Bank
+Der Weltspartag wurde am 1. internationalen Sparkassenkongress in Mailand im Oktober 1924 ins Leben gerufen, um die Bevölkerung zum Sparen zu bringen.
+Offziell wird der Weltspartag am 31. Oktober gefeiert, in Osterreich manchmal auch am letzten Werktag vor dem 31. Oktober. Denn an diesem speziellen Tag sollen die Banken für Kunden geöffnet haben. Besonders bei Kindern ist der Weltspartag sehr beliebt. Sie erhalten nämlich kleine Geschenke, wenn sie an diesem Tag mit ihrem Sparschwein zur Bank kommen. Aber auch für Erwachsene gibt es am Weltspartag oft besondere Angebote</p>
+
+  <label><input type="radio" name="q1" value="0"> Keine Antwort</label>
+  <label><input type="radio" name="q1" value="1"> Sie suchen ein Au-pair-Mädchen, das im Haushalt helfen und mit Ihren Kindern Englisch sprechen soll.</label>
+  <label><input type="radio" name="q1" value="2">  Ihre 14-jährige Nichte möchte sich über einen Auslandsaufenthalt informieren.</label>
+  <label><input type="radio" name="q1" value="3">   Ihr Sohn möchte als Koch im Ausland arbeiten. Er sucht nach einer passenden Stelle.</label>
+  <label><input type="radio" name="q1" value="4">  Eine französische Bekannte ist Übersetzerin und möchte gelegentlich arbeiten.</label>
+  <label><input type="radio" name="q1" value="5"> Ihre kinderlose Nachbarsfamilie möchte für einige Zeit einen jungen Menschen aufnehmen.</label>
+  <label><input type="radio" name="q1" value="6"> Sie sollen die neue Webseite Ihrer Firma ins Englische übersetzen lassen</label>
+  <label><input type="radio" name="q1" value="7">   Sie kochen gerne und suchen nach Rezepten aus anderen Ländern.</label>
+  <label><input type="radio" name="q1" value="8"> Im Herbst beginnt Ihre Tochter ein Studium. Sie möchte ein Bankkonto eröffnen.</label>
+  <label><input type="radio" name="q1" value="9">    Sie wollen Geld nach Kanada überweisen. Sie möchten wissen, wie viel Sie für die Überweisung bezahlen müssen.</label>
+  <label><input type="radio" name="q1" value="10">  Ein Freund aus Salzburg will sich in Frankreich bewerben. Er möchte seine
+Zeugnisse übersetzen lassen.</label>
+</div>
+
+<!-- باقي الصفحة كاملة -->
+
+<button id="checkAnswers">Ergebnisse anzeigen</button>
+
+<script>
+document.getElementById("checkAnswers").addEventListener("click", function() {
+  const questions = document.querySelectorAll(".question");
+
+  questions.forEach(q => {
+    const correctValue = q.dataset.correct;
+    const inputs = q.querySelectorAll("input[type='radio']");
+
+    inputs.forEach(input => {
+      const label = input.parentElement;
+      label.style.backgroundColor = ""; // نحيد أي لون قديم
+
+      // ✅ إذا الجواب هو الصحيح، نوليه أخضر (سواء اختار المستخدم أو لا)
+      if (input.value === correctValue) {
+        label.style.backgroundColor = "lightgreen";
+      }
+
+      // ❌ إذا المستخدم اختار جواب خاطئ، نوليه أحمر
+      if (input.checked && input.value !== correctValue) {
+        label.style.backgroundColor = "lightcoral";
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
